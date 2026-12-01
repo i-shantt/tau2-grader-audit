@@ -607,7 +607,7 @@
    ]
   }
  ],
- "self_review": "2026-11-30/12-01: every confirmed flag re-read from the task file, policy and DB. Downgraded to likely: airline 32 and 44 payment flags (single-payment-method reading), airline 44 KC18K6 (segment vs. itinerary duration), airline 21 (impossible instruction, fallback is a judgement call). Nothing dropped.",
+ "self_review": "2026-11-30/12-01: every confirmed flag re-read from the task file, policy and DB. Downgraded to likely: airline 32 and 44 payment flags (single-payment-method reading), airline 44 KC18K6 (segment vs. itinerary duration), airline 21 (impossible instruction, fallback is a judgement call). Nothing dropped. Independent review (2026-12-01) applied: retail 64 moved to a non-scoring note; banking task_034 action_without_args removed (no-argument, user-side tool) and the check fixed; airline 44 payment credited to a comment on #662; airline 3 reported as substring-scorer-only; airline 21 reclassified as ONE_OF_SEVERAL (ambiguity); retail 98 detector message corrected by a new generic-card check; retail 25/65 wording fixed; #436 added to upstream.json; systemic runs credited.",
  "notes": [
   {
    "key": "retail:64:dynamic:gold_write_error",

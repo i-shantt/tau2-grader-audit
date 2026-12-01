@@ -4,24 +4,38 @@ tau2-bench scores an agent by comparing the final database to a target, plus a f
 
 ## Findings
 
-**1. On airline, 20 of 50 tasks (40%) have a grader flag: 18 certain, 2 likely.** I read all 50 tasks by hand.
+**1. On airline, 19 of 50 tasks (38%) have a grader flag: 17 certain, 2 likely.** I read all 50 tasks by hand. (Airline 3 is counted separately below: it only fails under the substring scorer.)
 
-- 16 tasks state a requirement that no part of the reward checks. Most are refusal tasks where the agent must explain or verify something. On these, a trajectory whose only action is a transfer to a human scores 1.0. Across the domain, that transfer-only trajectory scores 1.0 on 23 of 50 tasks. Only one of the 23 expects a transfer.
-- 3 tasks reward or require a reference trajectory that breaks the policy or the scenario: 39 (certain), 21 and 44 (likely).
-- 3 tasks reject a correct trajectory because the reference fixes a payment choice the scenario leaves open: 29 (certain), 32 and 44 (likely, because the policy's "single gift card or credit card" can be read as one method per request).
-- Most of this was already reported upstream, much of it in [#384](https://github.com/sierra-research/tau2-bench/issues/384). The payment flags on tasks 32 and 44 are not in the issue tracker.
+The 19 split into two groups:
 
-**2. On retail, 19 of 114 tasks have a flag: 11 certain, 8 likely.** This is a lower bound. I read only the 27 tasks the detector or the dynamic runs pointed to.
+- **A design property already reported (16 tasks).** The task states a requirement, usually an explanation or a check, that no part of the reward looks at. The NL assertions that describe it are documented as outside the reward. This is [#384](https://github.com/sierra-research/tau2-bench/issues/384) and [#224](https://github.com/sierra-research/tau2-bench/issues/224). On 13 of the 16, a trajectory whose only action is a transfer to a human scores 1.0. As those issues reported, 23 airline tasks expect no DB change, so any trajectory that writes nothing passes them. A constant "transfer immediately" agent scores 23/50 under tau2's own evaluator. Only one of the 23 expects a transfer.
+- **Task-data errors (5 tasks: 21, 29, 32, 39, 44).**
+  - 39 (certain): the reference cancels a booking the policy does not allow cancelling. Reported in [#712](https://github.com/sierra-research/tau2-bench/issues/712).
+  - 29 (certain): the reference fixes one of three credit cards the scenario never chooses between. Noted in [#716](https://github.com/sierra-research/tau2-bench/issues/716).
+  - 32 (likely): the reference fixes where a refund goes, which the scenario leaves open. Not found upstream.
+  - 44 (likely): the reference fixes a payment method the scenario leaves open, and upgrades a 7-hour itinerary the user excluded. Both are raised in [#662](https://github.com/sierra-research/tau2-bench/issues/662), one in a comment.
+  - 21 (likely): the scenario's payment instruction is impossible as written, and the reference picks one of several reasonable fallbacks ([#664](https://github.com/sierra-research/tau2-bench/issues/664) calls it minor).
+  - 32 and 44 are "likely" because the policy's "single gift card or credit card" could be read as one method per request.
 
-- 9 tasks state something no part of the reward checks (tracking numbers, an arrival date, a required hand-off).
+**2. On retail, 18 of 114 tasks (16%) have a flag: 10 certain, 8 likely.** This is a lower bound. I read only the 27 tasks the detector or the dynamic runs pointed to.
+
+- 9 tasks state something no part of the reward checks: tracking numbers, an arrival date, a required hand-off ([#384](https://github.com/sierra-research/tau2-bench/issues/384), [#320](https://github.com/sierra-research/tau2-bench/issues/320)).
 - 7 tasks fix a payment method or cancellation reason the scenario leaves open.
-- 2 reference trajectories fail during replay, so their target state is wrong (64, 105).
-- 1 reference trajectory contradicts its scenario (98: "prefer the other card"; the reference uses the same card).
-- Retail tasks 16 and 98 are not in the issue tracker. Tasks 60 and 61 repeat a pattern reported for task 63.
+- 1 reference trajectory fails during replay, so its target is the unchanged database: 105 ([#321](https://github.com/sierra-research/tau2-bench/issues/321), [#499](https://github.com/sierra-research/tau2-bench/issues/499)).
+- 1 reference trajectory contradicts its scenario. Task 98 says "prefer the other card", and the reference uses the same card.
+- Retail 16 and 98 are not in the issue tracker. Retail 60 and 61 repeat a pattern reported for task 63 ([#740](https://github.com/sierra-research/tau2-bench/issues/740)) and task 41 ([#319](https://github.com/sierra-research/tau2-bench/issues/319)).
 
-**3. In telecom, the reward never compares the database.** 1,688 of 2,285 tasks (71 of 114 in the base split) have agent-side writes in the reference, and none of those writes are graded unless an env assertion covers them. I added an unrequested 2 GB data refuel (which bills the customer) to the reference trajectory of every task that has no refuel. It still scored 1.0 on 568 of 568 tasks. [#459](https://github.com/sierra-research/tau2-bench/issues/459) reported this on one task. The measurement across all tasks is new.
+**3. In telecom, the reward never compares the database.** [#459](https://github.com/sierra-research/tau2-bench/issues/459) showed DB is in no telecom task's reward basis. A comment there showed an unrequested refuel scoring 1.0 on one task.
 
-**4. The confirm-before-writing rule is not graded anywhere.** Running the reference write actions with no confirmation turn from the user scores 1.0 on all 26 airline and all 68 retail tasks that have writes and can be scored without a judge. This was reported in [#298](https://github.com/sierra-research/tau2-bench/issues/298).
+- Env assertions do check the intended outcome of most agent-side writes. What goes ungraded is any extra or wrong write.
+- New here: I added an unrequested 2 GB data refuel (which bills the customer) to the reference of every task whose reference has an agent-side write but no refuel. That is 568 tasks, and all 568 still scored 1.0.
+
+**4. Confirm-before-writing is not graded in airline or retail.** This follows from end-state grading and was reported in [#298](https://github.com/sierra-research/tau2-bench/issues/298).
+
+- I confirmed it on 26 airline and 68 retail tasks: the reference writes, run with no confirmation turn from the user, score 1.0.
+- Of the 26 airline tasks, 23 involve a change the airline confirmation rule names. The other 3 (19, 39, 42) are cancellations, which the rule does not list.
+
+**Substring scorer only.** Airline 3's communicate check is the one-character string `'4'`. Under tau2's substring scorer, a wrong answer that mentions a date containing a 4 scores 1.0. v2.0.0 defaults to the semantic judge, which this does not affect, so airline 3 is not in the counts above.
 
 Every number above comes from code in this repo. The single-task claims were run through tau2's own `evaluate_simulation`:
 
@@ -29,7 +43,7 @@ Every number above comes from code in this repo. The single-task claims were run
 |---|---|---|---|
 | airline 39 | reference: cancels MSJ4OA, an insured economy booking, for a reason insurance does not cover | 0 | 1.0 |
 | airline 39 | same, without that cancellation (what the policy allows) | 1 | 0.0 |
-| airline 44 | reference upgrades, but the agent quotes $250 when the real total is $1,387 | 0 | 1.0 |
+| airline 44 | reference upgrades, but the agent quotes $250 instead of the $1,387 the reference implies | 0 | 1.0 |
 | airline 44 | reference, but the $163 upgrade is paid with the user's $274 gift card | 1 (likely) | 0.0 |
 | airline 32 | reference, but the $510 refund goes to the card the booking was paid with | 1 (likely) | 0.0 |
 | airline 29 | reference, but paid with another of the user's three credit cards | 1 | 0.0 |
@@ -37,18 +51,23 @@ Every number above comes from code in this repo. The single-task claims were run
 | retail 61 | price-difference refund goes to the gift card instead of PayPal | 1 | 0.0 |
 | airline 3 | says 3 suitcases instead of 4, mentions a date containing "4" (substring scorer only) | 0 | 1.0 |
 
-The controls behave: the reference trajectory itself scores 1.0 on all 50 airline, all 74 judge-free retail and all 114 base telecom tasks.
+The controls behave as expected. The reference trajectory itself scores 1.0 on all 50 airline tasks, all 74 judge-free retail tasks and all 114 base telecom tasks.
 
-The full list, with task ids, the evidence line for each flag, confidence and upstream credit, is in [results/REPORT.md](results/REPORT.md).
+The full list is in [results/REPORT.md](results/REPORT.md). It gives the task id, evidence line, confidence and upstream credit for each flag.
 
 ## What this is and isn't
 
-- **Measured:** grader behaviour on constructed trajectories, using tau2's evaluator at the pinned commit. No model was called. The harness replaces every LLM entry point in the evaluator with a function that raises, and removes API keys from its environment.
-- **Not measured:** how often real agents produce these trajectories. That needs paid model runs. A ready-to-run script and plan are in [experiments/](experiments/PLAN.md). The pilot is 49 simulations, roughly 8M tokens.
+- **Measured:** grader behaviour on constructed trajectories, using tau2's evaluator at the pinned commit. No model was called. The harness replaces every LLM entry point that `evaluate_simulation` reaches with a function that raises, and removes API keys from its environment.
+- **Not measured:** how often real agents produce these trajectories. That needs paid model runs. A ready-to-run script and plan using Claude models are in [experiments/](experiments/PLAN.md). The pilot is 20 simulations, roughly 3.5M tokens.
 - **Confidence:** "certain" means I ran the trajectory through the evaluator, or the result follows directly from the task file and the evaluator code. "likely" means it rests on a reading of the scenario someone could dispute, or I could not score it without the LLM judge.
 - **Hand checking:** all 50 airline tasks; 27 retail tasks; 2 banking_knowledge tasks; no telecom or intake task in full. Telecom's flag is systemic and is measured on every applicable task.
-- **Self-review:** after the first pass I re-read every confirmed flag against the task file, policy and database. Four flags were downgraded from certain to likely (airline 21, 32, 44 payment, 44 KC18K6). None were dropped at that stage. An independent reviewer agent was started but cut off by a network failure, so this second pass is mine, not an outside one.
-- **Upstream:** I checked all 244 tau2-bench issues and the commits after v2.0.0. There are no task-data or grader commits on `main` after the release. 39 of my 46 confirmed flags were already reported for the same task. Each flag credits its issue.
+- **Review:** I re-read every confirmed flag against the task file, policy and database. An independent review was then done and its corrections applied:
+  - retail 64 moved to a non-scoring note (a later gold action makes the same change);
+  - a vacuous banking flag removed;
+  - upstream credits corrected;
+  - airline 3 moved to the substring-only group;
+  - airline 21 reclassified as an ambiguity.
+- **Upstream:** I read the titles and bodies of all 244 tau2-bench issues, the comments on the issues I cite, and GitHub search results (which cover comments) for the ids behind the flags marked new. I also checked the commits after v2.0.0: there are no task-data or grader commits on `main` after the release. Of my 44 confirmed flags, 38 were already reported for the same task. 3 more are new tasks for a known pattern. 3 are not in the tracker (airline 32, retail 16, retail 98). Each flag credits its issue.
 
 ## The detector
 
@@ -70,14 +89,14 @@ Generic checks (any domain):
 | `ungated_communicate_info` | communicate_info items that no gated component checks |
 | `noop_passes` | the reference ends in a hand-off that changes no state and nothing grades it |
 | `weak_communicate_string` | gated communicate_info items of one or two characters |
-| `action_without_args`, `repeated_gold_action` | ACTION-gated tasks a single loose tool call can satisfy |
+| `action_without_args`, `repeated_gold_action` | ACTION-gated tasks where an agent-side gold write with arguments has `compare_args=[]`, or one tool call satisfies a gold action listed several times |
 | `db_not_graded` | the reference writes to the DB but DB is not in the reward basis |
 
 It also reports, per task, whether a trajectory with no writes gets full reward. That static answer agrees with tau2's evaluator on all 50 airline tasks and all 74 retail tasks the evaluator can score without a judge.
 
 Domain checks (airline, retail) walk the reference actions against the policy and the database: cancellation eligibility, basic-economy changes, bag fees, payment rules, passenger counts, and payment or cancellation-reason choices the scenario leaves open.
 
-On the hand-checked tasks the detector raised 50 task-specific findings. I confirmed 39 and dropped 11. The dropped ones are listed with reasons in the report. Most were cancellation reasons that the scenario implies, and payment methods the scenario names conditionally.
+On the hand-checked tasks the detector raised 49 task-specific findings. I confirmed 38 and dropped 11. The dropped ones are listed with reasons in the report. Most were cancellation reasons that the scenario implies, and payment methods the scenario names conditionally.
 
 ## Taxonomy
 
@@ -92,7 +111,7 @@ On the hand-checked tasks the detector raised 50 task-specific findings. I confi
 ## How to reproduce
 
 ```sh
-make check        # fetch pinned task files (sha256-checked), rebuild results/, run 52 tests
+make check        # fetch pinned task files (sha256-checked), rebuild results/, run the tests
 git diff -- results   # should be empty
 ```
 
