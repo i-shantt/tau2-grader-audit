@@ -183,7 +183,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -211,7 +212,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ASSERTION_NOT_CHECKABLE",
@@ -234,7 +236,8 @@
    "task_id": "3",
    "upstream": [
     129
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -260,7 +263,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -286,7 +290,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -313,7 +318,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -339,7 +345,8 @@
     384,
     224,
     436
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -362,7 +369,8 @@
    "task_id": "12",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -387,7 +395,8 @@
    "upstream": [
     384,
     436
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -409,7 +418,8 @@
    "task_id": "13",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "GOLD_CONTRADICTS_POLICY",
@@ -430,7 +440,8 @@
    "task_id": "21",
    "upstream": [
     664
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -455,7 +466,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -481,7 +493,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -506,7 +519,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -529,7 +543,8 @@
    "task_id": "29",
    "upstream": [
     716
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -551,7 +566,8 @@
    "task_id": "29",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -572,7 +588,8 @@
    "review_note": "Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open.",
    "source": "detector",
    "task_id": "32",
-   "upstream": []
+   "upstream": [],
+   "upstream_scope": null
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -600,7 +617,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "GOLD_CONTRADICTS_POLICY",
@@ -625,7 +643,8 @@
    "task_id": "39",
    "upstream": [
     712
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -650,7 +669,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "GOLD_CONTRADICTS_POLICY",
@@ -671,7 +691,8 @@
    "task_id": "44",
    "upstream": [
     662
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -692,7 +713,8 @@
    "review_note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0.",
    "source": "detector",
    "task_id": "44",
-   "upstream": []
+   "upstream": [],
+   "upstream_scope": null
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -716,7 +738,8 @@
    "task_id": "44",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -741,7 +764,8 @@
    "upstream": [
     384,
     224
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -765,7 +789,8 @@
    "task_id": "10",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -789,7 +814,8 @@
    "task_id": "12",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -808,7 +834,8 @@
    "review_note": "Watch return: policy allows the original method (PayPal) or an existing gift card, and the scenario names neither. Not run: this task's reward also needs the NL judge.",
    "source": "detector",
    "task_id": "16",
-   "upstream": []
+   "upstream": [],
+   "upstream_scope": null
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -831,7 +858,8 @@
    "task_id": "25",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -853,7 +881,8 @@
    "task_id": "30",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -875,7 +904,8 @@
    "task_id": "31",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -897,7 +927,8 @@
    "task_id": "32",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -918,7 +949,8 @@
    "task_id": "38",
    "upstream": [
     713
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -939,7 +971,8 @@
    "task_id": "41",
    "upstream": [
     319
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -964,7 +997,8 @@
    "upstream": [
     320,
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -987,7 +1021,8 @@
    "task_id": "57",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -1008,7 +1043,8 @@
    "task_id": "60",
    "upstream": [
     740
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -1031,7 +1067,8 @@
    "task_id": "61",
    "upstream": [
     740
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -1052,7 +1089,8 @@
    "task_id": "63",
    "upstream": [
     740
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "GOLD_NOT_EXECUTABLE",
@@ -1074,7 +1112,8 @@
    "task_id": "64",
    "upstream": [
     499
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -1097,7 +1136,8 @@
    "task_id": "65",
    "upstream": [
     384
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
@@ -1118,7 +1158,8 @@
    "task_id": "66",
    "upstream": [
     713
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "GOLD_CONTRADICTS_POLICY",
@@ -1140,7 +1181,8 @@
    "review_note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.",
    "source": "detector",
    "task_id": "98",
-   "upstream": []
+   "upstream": [],
+   "upstream_scope": null
   },
   {
    "category": "GOLD_NOT_EXECUTABLE",
@@ -1164,7 +1206,8 @@
     321,
     499,
     769
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -1185,7 +1228,8 @@
    "task_id": "task_032",
    "upstream": [
     658
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -1214,7 +1258,8 @@
    "upstream": [
     658,
     568
-   ]
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -1235,7 +1280,8 @@
    "task_id": "task_034",
    "upstream": [
     658
-   ]
+   ],
+   "upstream_scope": "task"
   }
  ],
  "unreviewed": []

@@ -1,5 +1,5 @@
 {
- "about": "Hand review of every detector finding on airline, retail and banking_knowledge, plus flags found by reading tasks that the detector does not produce. Written by hand; results/ is generated from this file. 'confidence' is about whether the grader errs on this task: certain = shown with tau2's evaluator or follows directly from the task file and the evaluator code; likely = rests on a reading of the scenario that others could dispute, or not run.",
+ "about": "Hand review of every detector finding on airline, retail and banking_knowledge, plus flags found by reading tasks that the detector does not produce. Written by hand; results/ is generated from this file. 'confidence' is about whether the grader errs on this task: certain = shown with tau2's evaluator or follows directly from the task file and the evaluator code; likely = rests on a reading of the scenario that others could dispute, or not run. 'upstream_scope': 'pattern' means the cited issue reports the same kind of problem on other tasks (or in general), not on this task.",
  "hand_checked": {
   "airline": {
    "tasks": "all",
@@ -303,7 +303,8 @@
    ],
    "demos": [
     "airline-3-substring"
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   "retail:10:noop_passes": {
    "verdict": "confirmed",
@@ -428,7 +429,8 @@
    "note": "Same pattern as task 61. Not run: the reward also needs the NL judge.",
    "upstream": [
     740
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   "retail:61:payment_unspecified": {
    "verdict": "confirmed",
@@ -439,7 +441,8 @@
    ],
    "demos": [
     "retail-61-gift-card"
-   ]
+   ],
+   "upstream_scope": "pattern"
   },
   "retail:63:payment_unspecified": {
    "verdict": "confirmed",

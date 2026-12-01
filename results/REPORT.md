@@ -112,7 +112,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### airline task 3: ASSERTION_NOT_CHECKABLE (certain)
 
 - Direction: false_pass (passes a trajectory that violates the task or policy)
-- Source: detector check `weak_communicate_string`; reported upstream: [#129](https://github.com/sierra-research/tau2-bench/issues/129)
+- Source: detector check `weak_communicate_string`; this task not reported; same pattern reported in [#129](https://github.com/sierra-research/tau2-bench/issues/129)
 - Finding: Applies only to the substring scorer (tau2's original scorer, still selectable with --communicate-scorer substring). An answer of 3 suitcases that mentions a date containing '4' scores 1.0. The default semantic judge is not affected and was not run.
 - Detector message: Gated communicate_info item of <= 2 characters: under the substring scorer any agent message containing it passes (e.g. a date or id containing the digit). The default semantic judge is not affected.
   - `communicate_info: '4'`
@@ -251,7 +251,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### airline task 32: ONE_OF_SEVERAL_VALID_END_STATES (certain)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; new
+- Source: detector check `payment_unspecified`; not found in upstream issues
 - Finding: Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open.
 - Detector message: Gold puts a $510 refund on credit_card_9659780; the scenario names no payment method and ['gift_card_7344518', 'gift_card_9823297'] could also take it under the policy (single gift card or credit card in profile).
   - `gold 32_4: update_reservation_flights({'reservation_id': 'OWZ4XL', 'cabin': 'economy', 'flights': [{'flight_number': 'HAT041', 'date': '2024-05-21'}], 'payment_id': 'credit_card_9659780'})`
@@ -302,7 +302,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### airline task 44: ONE_OF_SEVERAL_VALID_END_STATES (certain)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; new
+- Source: detector check `payment_unspecified`; not found in upstream issues
 - Finding: The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0.
 - Detector message: Gold puts a $163 charge on credit_card_4196779; the scenario names no payment method and ['gift_card_5094406'] could also take it under the policy (single gift card or credit card in profile).
   - `gold 44_18: update_reservation_flights({'reservation_id': 'H8Q05L', 'cabin': 'business', 'flights': [{'flight_number': 'HAT268', 'date': '2024-05-24'}], 'payment_id': 'credit_card_4196779'})`
@@ -351,7 +351,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 16: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; new
+- Source: detector check `payment_unspecified`; not found in upstream issues
 - Finding: Watch return: policy allows the original method (PayPal) or an existing gift card, and the scenario names neither. Not run: this task's reward also needs the NL judge.
 - Detector message: Gold uses paypal_5364164; the scenario names no payment method and ['gift_card_1675628'] are also allowed.
   - `gold 16_8: return_delivered_order_items({'order_id': '#W9389413', 'item_ids': ['2554056026'], 'payment_method_id': 'paypal_5364164'})`
@@ -430,7 +430,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 60: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; reported upstream: [#740](https://github.com/sierra-research/tau2-bench/issues/740)
+- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740)
 - Finding: Same pattern as task 61. Not run: the reward also needs the NL judge.
 - Detector message: Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -13.75).
   - `gold 60_3: modify_pending_order_items({'order_id': '#W5061109', 'item_ids': ['3694871183'], 'new_item_ids': ['6077640618'], 'payment_method_id': 'paypal_3742148'})`
@@ -438,7 +438,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 61: ONE_OF_SEVERAL_VALID_END_STATES (certain)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; reported upstream: [#740](https://github.com/sierra-research/tau2-bench/issues/740)
+- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740)
 - Finding: Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63.
 - Detector message: Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -30.18).
   - `gold 61_4: modify_pending_order_items({'order_id': '#W5061109', 'item_ids': ['3694871183'], 'new_item_ids': ['8555936349'], 'payment_method_id': 'paypal_3742148'})`
@@ -480,7 +480,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 98: GOLD_CONTRADICTS_POLICY (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; new
+- Source: detector check `payment_unspecified`; not found in upstream issues
 - Finding: The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.
 - Detector message: Gold uses credit_card_8105988; the scenario names no payment method and ['credit_card_3951670', 'paypal_8194385'] are also allowed (price difference -71.59). (+ more instances in evidence)
   - `gold 99_0: exchange_delivered_order_items({'order_id': '#W4689314', 'item_ids': ['5996159312'], 'new_item_ids': ['8363011723'], 'payment_method_id': 'credit_card_8105988'})`
@@ -525,6 +525,12 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 - Finding: Eight identical transfer actions; one call satisfies all eight.
 - Detector message: ACTION gates reward and the same gold action is listed more than once; tau2's matcher lets one tool call satisfy every copy (upstream #658).
   - `action listed 8x: request_human_agent_transfer`
+
+## What is new
+
+- Not found in upstream issues (4): `airline:32:payment_unspecified`, `airline:44:payment_unspecified`, `retail:16:payment_unspecified`, `retail:98:payment_unspecified`
+- Known pattern, this task not reported (3): `airline:3:weak_communicate_string`, `retail:60:payment_unspecified`, `retail:61:payment_unspecified`
+- Reported upstream for the same task (39): the rest.
 
 ## Detector findings dropped in review
 

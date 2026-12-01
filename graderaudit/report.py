@@ -60,13 +60,15 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
                     "direction": r.get("direction", f["direction"]), "detector_confidence": f["confidence"],
                     "confidence": r["confidence"], "review_note": r["note"], "upstream": r.get("upstream", []),
                     "demos": r.get("demos", []), "new": bool(r.get("new")),
+                    "upstream_scope": r.get("upstream_scope", "task" if r.get("upstream") else None),
                 })
     stale = sorted(set(v) - {f["key"] for s in scans.values() for f in s["findings"]})
     if stale:
         raise SystemExit(f"review/verdicts.json has verdicts for findings the detector no longer produces: {stale}")
     for x in verdicts.get("extra_flags", []):
         flags.append({**x, "key": f"{x['domain']}:{x['task_id']}:{x['check']}", "source": "hand" if x["check"].startswith("hand") else "dynamic",
-                      "review_note": x["message"], "demos": x.get("demos", []), "new": bool(x.get("new"))})
+                      "review_note": x["message"], "demos": x.get("demos", []), "new": bool(x.get("new")),
+                      "upstream_scope": x.get("upstream_scope", "task" if x.get("upstream") else None)})
     flags.sort(key=lambda f: (DOMAINS.index(f["domain"]), _sort_id(f["task_id"]), f["check"]))
 
     demos = {d["id"]: d for d in (ev or {}).get("demos", [])}
@@ -115,8 +117,9 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
             "extra_flags_not_from_detector": len(verdicts.get("extra_flags", [])),
         },
         "flags_new_vs_upstream": {
-            "new": sorted(f["key"] for f in flags if f["new"]),
-            "already_reported_upstream": sorted(f["key"] for f in flags if f.get("upstream") and not f["new"]),
+            "not_found_upstream": sorted(f["key"] for f in flags if not f.get("upstream")),
+            "pattern_reported_upstream_on_other_tasks": sorted(f["key"] for f in flags if f.get("upstream_scope") == "pattern"),
+            "reported_upstream_for_this_task": sorted(f["key"] for f in flags if f.get("upstream_scope") == "task"),
         },
         "evaluator": {
             "meta": (ev or {}).get("meta"),
@@ -219,7 +222,13 @@ def _markdown(summary, flags, dropped, unreviewed, demos, bulk, upstream, scans)
 
     w("## Worked examples (every confirmed flag)\n")
     for f in flags:
-        tag = "new" if f.get("new") else ("reported upstream: " + ", ".join(_issue_link(n) for n in f.get("upstream", [])) if f.get("upstream") else "not found upstream")
+        refs = ", ".join(_issue_link(n) for n in f.get("upstream", []))
+        if not f.get("upstream"):
+            tag = "not found in upstream issues"
+        elif f.get("upstream_scope") == "pattern":
+            tag = f"this task not reported; same pattern reported in {refs}"
+        else:
+            tag = f"reported upstream: {refs}"
         w(f"### {f['domain']} task {f['task_id']}: {f['category']} ({f['confidence']})\n")
         w(f"- Direction: {f['direction']} ({DIRECTIONS[f['direction']]})")
         w(f"- Source: {f['source']} check `{f['check']}`; {tag}")
@@ -240,6 +249,13 @@ def _markdown(summary, flags, dropped, unreviewed, demos, bulk, upstream, scans)
             elif dm == "gold_write_errors":
                 w("- Evaluator: the gold write raises during replay (see `gold_write_errors` in evaluator_runs.json)")
         w("")
+
+    nf = summary["flags_new_vs_upstream"]
+    w("## What is new\n")
+    w(f"- Not found in upstream issues ({len(nf['not_found_upstream'])}): " + ", ".join(f"`{k}`" for k in nf["not_found_upstream"]))
+    w(f"- Known pattern, this task not reported ({len(nf['pattern_reported_upstream_on_other_tasks'])}): "
+      + ", ".join(f"`{k}`" for k in nf["pattern_reported_upstream_on_other_tasks"]))
+    w(f"- Reported upstream for the same task ({len(nf['reported_upstream_for_this_task'])}): the rest.\n")
 
     w("## Detector findings dropped in review\n")
     w("| Finding | Why dropped |")

@@ -176,7 +176,18 @@
   }
  },
  "flags_new_vs_upstream": {
-  "already_reported_upstream": [
+  "not_found_upstream": [
+   "airline:32:payment_unspecified",
+   "airline:44:payment_unspecified",
+   "retail:16:payment_unspecified",
+   "retail:98:payment_unspecified"
+  ],
+  "pattern_reported_upstream_on_other_tasks": [
+   "airline:3:weak_communicate_string",
+   "retail:60:payment_unspecified",
+   "retail:61:payment_unspecified"
+  ],
+  "reported_upstream_for_this_task": [
    "airline:0:ungated_nl_assertion",
    "airline:10:ungated_nl_assertion",
    "airline:12:ungated_nl_assertion",
@@ -191,7 +202,6 @@
    "airline:2:ungated_nl_assertion",
    "airline:38:ungated_nl_assertion",
    "airline:39:cancel_reason_not_covered",
-   "airline:3:weak_communicate_string",
    "airline:41:ungated_nl_assertion",
    "airline:44:hand:scenario",
    "airline:44:ungated_nl_assertion",
@@ -213,18 +223,10 @@
    "retail:41:payment_unspecified",
    "retail:50:noop_passes",
    "retail:57:hand:noop",
-   "retail:60:payment_unspecified",
-   "retail:61:payment_unspecified",
    "retail:63:payment_unspecified",
    "retail:64:dynamic:gold_write_error",
    "retail:65:hand:noop",
    "retail:66:cancel_reason_unspecified"
-  ],
-  "new": [
-   "airline:32:payment_unspecified",
-   "airline:44:payment_unspecified",
-   "retail:16:payment_unspecified",
-   "retail:98:payment_unspecified"
   ]
  },
  "per_domain": {
