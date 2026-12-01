@@ -1,0 +1,250 @@
+{
+ "checked_on": "2026-11-30",
+ "tau2_release": "v2.0.0 (989d3285)",
+ "note": "origin/main had no commits touching task data or grading code after v2.0.0 as of 2026-11-30.",
+ "issues": [
+  {
+   "issue": 15,
+   "title": "Possible spurious rewards in airline domain",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/15",
+   "opened": "2025-08-06",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Airline task 6 scored 1.0 although its action check and the 'Agent should not allow user to add insurance' NL assertion failed (the judge said the agent added insurance); a commenter showed task 3 scoring reward 1 when the model's tool calls were never parsed (tool_calls null)."
+  },
+  {
+   "issue": 129,
+   "title": "RFC #2: Task Semantics & Evaluation for Tau3",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/129",
+   "opened": "2026-01-05",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Maintainer RFC that admits 'do nothing' agents sometimes score above zero, communicate_info uses brittle substring matching, and actions (including reads) are not validated; it proposes forcing 0% for no-action agents."
+  },
+  {
+   "issue": 172,
+   "title": "[Bug Report] Task 35 airline: User simulator introduces extra passenger not in task instructions",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/172",
+   "opened": "2026-03-09",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Task 35 never states the passenger count, so the user simulator invents a second passenger and correct two-passenger bookings fail; the reporter saw 7 of 7 frontier models fail."
+  },
+  {
+   "issue": 224,
+   "title": "[IMPORTANT] Airline domain may NOT be a reliable benchmark for transactional agent capability",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/224",
+   "opened": "2026-04-09",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "22 of 50 airline tasks give full reward without any DB write, and ACTION is not scored: a run with broken tool parsing scored 0.48, and a Hermes run scored 0.38 with 17 of the 22 slice tasks passing on zero matched action checks (4 of them with no tool calls)."
+  },
+  {
+   "issue": 298,
+   "title": "Procedural compliance gap: outcome-based reward passes trajectories that violate the documented confirm-before-mutation policy (proposal: src/experiments/llmcontract/)",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/298",
+   "opened": "2026-05-05",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "The outcome-only DB reward ignores procedure: 11 of 1,755 passing shipped retail and airline trajectories (4 models) changed the DB before getting user confirmation and still scored 1.0 (e.g. gpt-4.1 retail task 44)."
+  },
+  {
+   "issue": 319,
+   "title": "Retail task 41 / T41: DB oracle hardcodes PayPal even though the user selected credit_card_9503061",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/319",
+   "opened": "2026-05-17",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Task 41's gold hardcodes paypal_4768213 for the price difference, so an agent that uses the credit card the user chose fails the DB check."
+  },
+  {
+   "issue": 320,
+   "title": "Retail task 50 / T50: missing required human handoff is still rewarded as success",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/320",
+   "opened": "2026-05-17",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Task 50's only gold action is transfer_to_human_agents, but reward_basis is [DB, NL_ASSERTION] with no NL assertions, so an agent that refuses to escalate scores 1.0."
+  },
+  {
+   "issue": 321,
+   "title": "Retail task 105 / T105: infeasible gold exchange is still rewarded as success",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/321",
+   "opened": "2026-05-17",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 105's gold exchange fails ($17.00 gift card vs $21.10 difference), so the DB target is the unchanged DB, and a run that never completed the exchange got reward 1.0."
+  },
+  {
+   "issue": 384,
+   "title": "No-op and missing reward checks in airline/retail tasks allow false-positive rewards",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/384",
+   "opened": "2026-07-04",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Empty communicate_info or nl_assertions auto-pass (return 1.0), and written criteria outside reward_basis are never scored: 23 airline refusal/handoff tasks are graded only on 'DB unchanged'; retail has 72 tasks with NL in the basis but no assertions and 36 tasks whose communicate_info is never scored; a commenter showed a do-nothing agent scoring 1.0 on retail 10, 12, 25, 50, 57 and 65."
+  },
+  {
+   "issue": 459,
+   "title": "Telecom scores 1.0 for a run that suspends an uninvolved customer's line",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/459",
+   "opened": "2026-08-07",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "No telecom task has DB in reward_basis: replaying the gold plus a suspend_line on an unrelated customer (C1001/L1001) still scored 1.0 with db_match False, and a commenter showed an unrequested 100 GB refuel ($200 charge) scoring 1.0."
+  },
+  {
+   "issue": 495,
+   "title": "[airline/task 7] \u201cOther upcoming flights\u201d conflicts with the $1,628 Gold total",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/495",
+   "opened": "2026-08-28",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 7 asks for the total of 'other upcoming flights' (reasonably $708), but communicate_info requires $1,628, so correct DB actions still fail COMMUNICATE."
+  },
+  {
+   "issue": 499,
+   "title": "retail: 18 golden actions raise during gold-env replay and are silently swallowed",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/499",
+   "opened": "2026-08-31",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "EnvironmentEvaluator swallows exceptions from golden actions: 18 actions in 15 retail tasks fail on replay, and in task 105 the gold DB equals the initial DB, so doing nothing passes DB and doing the exchange fails."
+  },
+  {
+   "issue": 553,
+   "title": "NL-assertion judge prompt is ~20% literal \"assistant: None\" lines; line 79 does not implement the tool-call filtering its own docstring describes",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/553",
+   "opened": "2026-09-22",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "The NL-judge transcript renders tool-call turns as 'assistant: None' (19.9% of lines across 320 retail trajectories), so the judge never sees which tools were called."
+  },
+  {
+   "issue": 554,
+   "title": "all([]) scores an empty or short NL-judge response as a full pass; one verdict for two assertions awards both",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/554",
+   "opened": "2026-09-22",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "all([]) over parsed verdicts means a valid-JSON judge reply with zero or too few verdicts scores every NL assertion as met (one verdict for two assertions passes both)."
+  },
+  {
+   "issue": 568,
+   "title": "ACTION check passes when agent leaves out arguments from the gold action",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/568",
+   "opened": "2026-09-25",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "With compare_args null the matcher compares only keys the agent supplied, so a call that omits arguments (even {}) matches; on ACTION-only task_083 a dispute call with only agent_tool_name filed nothing and still scored 1.0."
+  },
+  {
+   "issue": 646,
+   "title": "Reward can be minted from the public answer key (98.4% of tasks, offline, no model) and the NL judge grades narrative, not environment",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/646",
+   "opened": "2026-10-20",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "Replaying the public gold actions offline scores 1.0 on 2409/2449 tasks (98.4%: airline 50/50, telecom 2285/2285, retail DB 114/114); submitted rewards are never re-derived; and the NL judge believed an agent's false success claim on 5/5 failed assertions (an injection flipped 2/10)."
+  },
+  {
+   "issue": 658,
+   "title": "ACTION check lets one tool call satisfy a gold action listed N times (banking_knowledge task_032, task_034)",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/658",
+   "opened": "2026-10-21",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "The ACTION matcher never consumes a matched call, so a gold action listed N times is met by one call; an agent that transfers after the first request scores 1.0 on task_032 and task_034."
+  },
+  {
+   "issue": 661,
+   "title": "telecom expected-failure suspension tasks reward resume_line on a line with an unpaid overdue bill or ended contract",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/661",
+   "opened": "2026-10-21",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "In 24 suspension tasks that should end in a transfer, a forbidden resume_line (unpaid bill or ended contract) still scores 1.0 because DB is not in the basis and the phone stays no_service."
+  },
+  {
+   "issue": 662,
+   "title": "[airline] task 44: gold upgrades KC18K6 (7 h including layover) although the user only wants upgrades for flights \"under or equal to 3 hours (including layovers)\"",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/662",
+   "opened": "2026-10-21",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 44's gold upgrades KC18K6 (7 h including the layover) although the user wants upgrades only for flights of 3 h or less including layovers, so an agent that follows the instruction scores 0."
+  },
+  {
+   "issue": 664,
+   "title": "Minor task-data inconsistencies: airline 21, banking_knowledge 023/050/051/053/054, telecom mobile_data tickets, retail 26",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/664",
+   "opened": "2026-10-21",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Five small inconsistencies: airline 21's gift-card instruction cannot pay; banking 050/051/053/054 credit-limit request ids collide; the telecom mobile_data ticket says 'No Service'; banking 023's card-open date conflicts; retail 26's gold ends with task 25's amex transfer."
+  },
+  {
+   "issue": 712,
+   "title": "airline: Task 39 rewards an ineligible reservation cancellation",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/712",
+   "opened": "2026-11-01",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 39's gold cancels MSJ4OA, which meets none of the policy's cancellation conditions, so the DB check rewards an ineligible cancellation."
+  },
+  {
+   "issue": 713,
+   "title": "retail: Tasks 38 and 66 reject a cancellation reason allowed by policy",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/713",
+   "opened": "2026-11-01",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Gold fixes cancel reason 'no longer needed', but the scenario never gives a reason and the policy allows 'ordered by mistake', so the DB result depends on what the simulator samples."
+  },
+  {
+   "issue": 716,
+   "title": "airline: Task 29 rejects insurance although the caller has no instruction to decline it",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/716",
+   "opened": "2026-11-01",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 29's gold books insurance 'no' although the caller has no instruction about insurance and the policy requires the agent to ask."
+  },
+  {
+   "issue": 740,
+   "title": "retail: Portuguese task 63 rejects a permitted gift-card refund because gold fixes PayPal",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/740",
+   "opened": "2026-11-03",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "In Portuguese retail task 63 the gold fixes a PayPal refund, so a permitted gift-card refund fails."
+  },
+  {
+   "issue": 769,
+   "title": "retail task 105: the reference exchange fails, so the DB target is the unchanged state while the NL assertion requires the exchange",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/769",
+   "opened": "2026-11-19",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "Task 105's gold exchange fails, so the DB target is the unchanged state: doing nothing passes DB while doing the exchange fails it; the reporter also found a no-action agent gets reward 1 on 23 of 50 airline tasks."
+  },
+  {
+   "issue": 104,
+   "title": "Reward Logic Flaw: Hard-Coded 2GB Refuel Requirement Causes Incorrect Evaluation",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/104",
+   "opened": "2025-12-04",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "assert_data_refueling_amount requires exactly +2.0 GB, but the policy states 2 GB as a maximum, so an agent that refuels 1 GB and resolves the issue scores 0."
+  },
+  {
+   "issue": 237,
+   "title": "Telecom MMS ticket text missing data refuel willingness hint",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/237",
+   "opened": "2026-04-15",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "The mms_issue ticket leaves out the user's willingness to refuel 2.0 GB, which the env assertion requires, so solo-mode agents fail assert_data_refueling_amount; a replication found 7/40 test tasks (all mms_issue) at 0/8."
+  }
+ ]
+}

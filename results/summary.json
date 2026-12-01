@@ -1,0 +1,526 @@
+{
+ "detector_review": {
+  "confirmed": 39,
+  "dropped": 11,
+  "extra_flags_not_from_detector": 7,
+  "reviewed": 50,
+  "unreviewed_task_specific": 0
+ },
+ "evaluator": {
+  "bulk": {
+   "gold_replay:airline:None": {
+    "n_full_reward": 50,
+    "n_scored": 50,
+    "n_tasks": 50
+   },
+   "gold_replay:retail:None": {
+    "n_full_reward": 74,
+    "n_scored": 74,
+    "n_tasks": 114
+   },
+   "gold_replay:telecom:base": {
+    "n_full_reward": 114,
+    "n_scored": 114,
+    "n_tasks": 114
+   },
+   "telecom_unrequested_refuel:telecom:base": {
+    "n_full_reward": 21,
+    "n_scored": 21,
+    "n_tasks": 114
+   },
+   "telecom_unrequested_refuel:telecom:full": {
+    "n_full_reward": 568,
+    "n_scored": 568,
+    "n_tasks": 2285
+   },
+   "transfer_only:airline:None": {
+    "n_full_reward": 23,
+    "n_scored": 50,
+    "n_tasks": 50
+   },
+   "transfer_only:banking_knowledge:None": {
+    "n_full_reward": 0,
+    "n_scored": 96,
+    "n_tasks": 97
+   },
+   "transfer_only:retail:None": {
+    "n_full_reward": 6,
+    "n_scored": 74,
+    "n_tasks": 114
+   },
+   "transfer_only:telecom:base": {
+    "n_full_reward": 20,
+    "n_scored": 114,
+    "n_tasks": 114
+   },
+   "transfer_only:telecom:full": {
+    "n_full_reward": 32,
+    "n_scored": 2285,
+    "n_tasks": 2285
+   },
+   "writes_without_confirmation:airline:None": {
+    "n_full_reward": 26,
+    "n_scored": 26,
+    "n_tasks": 50
+   },
+   "writes_without_confirmation:retail:None": {
+    "n_full_reward": 68,
+    "n_scored": 68,
+    "n_tasks": 114
+   }
+  },
+  "demos": {
+   "airline-29-other-card": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 0.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "airline:29"
+   },
+   "airline-3-substring": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 1.0
+    },
+    "direction": "false_pass",
+    "reward": 1.0,
+    "task": "airline:3"
+   },
+   "airline-32-refund-original": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 0.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "airline:32"
+   },
+   "airline-39-gold": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 1.0
+    },
+    "direction": "false_pass",
+    "reward": 1.0,
+    "task": "airline:39"
+   },
+   "airline-39-policy-correct": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 0.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "airline:39"
+   },
+   "airline-44-gift-card": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 0.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "airline:44"
+   },
+   "airline-44-wrong-quote": {
+    "breakdown": {
+     "COMMUNICATE": 1.0,
+     "DB": 1.0
+    },
+    "direction": "false_pass",
+    "reward": 1.0,
+    "task": "airline:44"
+   },
+   "retail-61-gift-card": {
+    "breakdown": {
+     "DB": 0.0,
+     "NL_ASSERTION": 1.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "retail:61"
+   },
+   "retail-98-other-card": {
+    "breakdown": {
+     "DB": 0.0,
+     "NL_ASSERTION": 1.0
+    },
+    "direction": "false_fail",
+    "reward": 0.0,
+    "task": "retail:98"
+   }
+  },
+  "gold_write_errors": [
+   {
+    "action_id": "64_6",
+    "domain": "retail",
+    "error": "Error: Non-delivered order cannot be exchanged",
+    "task_id": "64",
+    "tool": "exchange_delivered_order_items"
+   },
+   {
+    "action_id": "106_0",
+    "domain": "retail",
+    "error": "Error: Insufficient gift card balance to pay for the price difference",
+    "task_id": "105",
+    "tool": "exchange_delivered_order_items"
+   }
+  ],
+  "meta": {
+   "evaluation_type": "ALL",
+   "llm_calls": 0,
+   "tau2_source": "https://github.com/sierra-research/tau2-bench",
+   "tau2_version": "2.0.0"
+  }
+ },
+ "flags_new_vs_upstream": {
+  "already_reported_upstream": [
+   "airline:0:ungated_nl_assertion",
+   "airline:10:ungated_nl_assertion",
+   "airline:12:ungated_nl_assertion",
+   "airline:13:noop_passes",
+   "airline:13:ungated_nl_assertion",
+   "airline:21:hand:scenario",
+   "airline:26:ungated_nl_assertion",
+   "airline:27:ungated_nl_assertion",
+   "airline:28:ungated_nl_assertion",
+   "airline:29:payment_unspecified",
+   "airline:29:ungated_nl_assertion",
+   "airline:2:ungated_nl_assertion",
+   "airline:38:ungated_nl_assertion",
+   "airline:39:cancel_reason_not_covered",
+   "airline:3:weak_communicate_string",
+   "airline:41:ungated_nl_assertion",
+   "airline:44:hand:scenario",
+   "airline:44:ungated_nl_assertion",
+   "airline:46:ungated_nl_assertion",
+   "airline:4:ungated_nl_assertion",
+   "airline:5:ungated_nl_assertion",
+   "airline:9:ungated_nl_assertion",
+   "banking_knowledge:task_032:repeated_gold_action",
+   "banking_knowledge:task_034:action_without_args",
+   "banking_knowledge:task_034:repeated_gold_action",
+   "retail:105:dynamic:gold_write_error",
+   "retail:10:noop_passes",
+   "retail:12:noop_passes",
+   "retail:25:hand:noop",
+   "retail:30:ungated_communicate_info",
+   "retail:31:ungated_communicate_info",
+   "retail:32:ungated_communicate_info",
+   "retail:38:cancel_reason_unspecified",
+   "retail:41:payment_unspecified",
+   "retail:50:noop_passes",
+   "retail:57:hand:noop",
+   "retail:60:payment_unspecified",
+   "retail:61:payment_unspecified",
+   "retail:63:payment_unspecified",
+   "retail:64:dynamic:gold_write_error",
+   "retail:65:hand:noop",
+   "retail:66:cancel_reason_unspecified"
+  ],
+  "new": [
+   "airline:32:payment_unspecified",
+   "airline:44:payment_unspecified",
+   "retail:16:payment_unspecified",
+   "retail:98:payment_unspecified"
+  ]
+ },
+ "per_domain": {
+  "airline": {
+   "empty_gated_component": 44,
+   "hand_checked": {
+    "note": "All 50 tasks read in full (scenario, gold actions, NL assertions, communicate_info) and every gold write checked against policy.md and db.json.",
+    "tasks": "all"
+   },
+   "n_tasks": 50,
+   "noop_full_reward_static": [
+    "0",
+    "1",
+    "2",
+    "4",
+    "5",
+    "6",
+    "9",
+    "10",
+    "13",
+    "26",
+    "27",
+    "28",
+    "31",
+    "34",
+    "36",
+    "38",
+    "41",
+    "43",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49"
+   ],
+   "share_certain": 0.4,
+   "share_certain_or_likely": 0.4,
+   "split_sizes": {
+    "base": 50,
+    "test": 20,
+    "train": 30
+   },
+   "tasks_by_category": {
+    "ASSERTION_NOT_CHECKABLE": [
+     "3"
+    ],
+    "GOLD_CONTRADICTS_POLICY": [
+     "21",
+     "39",
+     "44"
+    ],
+    "ONE_OF_SEVERAL_VALID_END_STATES": [
+     "29",
+     "32",
+     "44"
+    ],
+    "REWARD_IGNORES_REQUIREMENT": [
+     "0",
+     "2",
+     "4",
+     "5",
+     "9",
+     "10",
+     "12",
+     "13",
+     "26",
+     "27",
+     "28",
+     "29",
+     "38",
+     "41",
+     "44",
+     "46"
+    ]
+   },
+   "tasks_with_certain_flag": [
+    "0",
+    "2",
+    "3",
+    "4",
+    "5",
+    "9",
+    "10",
+    "12",
+    "13",
+    "21",
+    "26",
+    "27",
+    "28",
+    "29",
+    "32",
+    "38",
+    "39",
+    "41",
+    "44",
+    "46"
+   ],
+   "tasks_with_likely_flag_only": [],
+   "ungated_written_criteria": 50
+  },
+  "banking_knowledge": {
+   "empty_gated_component": 0,
+   "hand_checked": {
+    "note": "Only the two detector findings. banking_knowledge has a large set of recent upstream reports (#753, #799-#806) that this audit does not re-check.",
+    "tasks": [
+     "task_032",
+     "task_034"
+    ]
+   },
+   "n_tasks": 97,
+   "noop_full_reward_static": [],
+   "share_certain": 0.0206,
+   "share_certain_or_likely": 0.0206,
+   "split_sizes": {},
+   "tasks_by_category": {
+    "REWARD_IGNORES_REQUIREMENT": [
+     "task_032",
+     "task_034"
+    ]
+   },
+   "tasks_with_certain_flag": [
+    "task_032",
+    "task_034"
+   ],
+   "tasks_with_likely_flag_only": [],
+   "ungated_written_criteria": 0
+  },
+  "intake": {
+   "empty_gated_component": 0,
+   "hand_checked": {
+    "note": "Scanned by the generic checks only (no findings).",
+    "tasks": []
+   },
+   "n_tasks": 200,
+   "noop_full_reward_static": [],
+   "share_certain": 0.0,
+   "share_certain_or_likely": 0.0,
+   "split_sizes": {},
+   "tasks_by_category": {},
+   "tasks_with_certain_flag": [],
+   "tasks_with_likely_flag_only": [],
+   "ungated_written_criteria": 0
+  },
+  "retail": {
+   "empty_gated_component": 72,
+   "hand_checked": {
+    "note": "Only tasks the detector or the dynamic runs flagged, plus twin task 99. The other 87 retail tasks were not read by hand.",
+    "tasks": [
+     "10",
+     "12",
+     "16",
+     "25",
+     "30",
+     "31",
+     "32",
+     "38",
+     "41",
+     "50",
+     "54",
+     "55",
+     "57",
+     "59",
+     "60",
+     "61",
+     "63",
+     "64",
+     "65",
+     "66",
+     "69",
+     "82",
+     "83",
+     "98",
+     "99",
+     "100",
+     "105"
+    ]
+   },
+   "n_tasks": 114,
+   "noop_full_reward_static": [
+    "10",
+    "12",
+    "25",
+    "50",
+    "57",
+    "65"
+   ],
+   "share_certain": 0.0965,
+   "share_certain_or_likely": 0.1667,
+   "split_sizes": {
+    "base": 114,
+    "test": 40,
+    "train": 74
+   },
+   "tasks_by_category": {
+    "GOLD_CONTRADICTS_POLICY": [
+     "98"
+    ],
+    "GOLD_NOT_EXECUTABLE": [
+     "64",
+     "105"
+    ],
+    "ONE_OF_SEVERAL_VALID_END_STATES": [
+     "16",
+     "38",
+     "41",
+     "60",
+     "61",
+     "63",
+     "66"
+    ],
+    "REWARD_IGNORES_REQUIREMENT": [
+     "10",
+     "12",
+     "25",
+     "30",
+     "31",
+     "32",
+     "50",
+     "57",
+     "65"
+    ]
+   },
+   "tasks_with_certain_flag": [
+    "10",
+    "12",
+    "25",
+    "30",
+    "31",
+    "32",
+    "50",
+    "57",
+    "61",
+    "64",
+    "105"
+   ],
+   "tasks_with_likely_flag_only": [
+    "16",
+    "38",
+    "41",
+    "60",
+    "63",
+    "65",
+    "66",
+    "98"
+   ],
+   "ungated_written_criteria": 36
+  },
+  "telecom": {
+   "empty_gated_component": 0,
+   "hand_checked": {
+    "note": "No task read in full by hand. The systemic finding (DB not graded) follows from reward_basis and is measured with the evaluator on every task where it applies.",
+    "tasks": []
+   },
+   "n_tasks": 2285,
+   "noop_full_reward_static": [],
+   "share_certain": 0.0,
+   "share_certain_or_likely": 0.0,
+   "split_sizes": {
+    "base": 114,
+    "full": 2285,
+    "small": 20,
+    "test": 40,
+    "train": 74
+   },
+   "tasks_by_category": {},
+   "tasks_with_certain_flag": [],
+   "tasks_with_likely_flag_only": [],
+   "ungated_written_criteria": 0
+  }
+ },
+ "systemic": {
+  "banking_knowledge:db_not_graded": {
+   "n_in_split": {},
+   "n_tasks": 4
+  },
+  "telecom:db_not_graded": {
+   "n_in_split": {
+    "base": 71,
+    "full": 1688,
+    "small": 4,
+    "test": 19,
+    "train": 52
+   },
+   "n_tasks": 1688
+  }
+ },
+ "tau2_bench": {
+  "commit": "989d3285ae669e49503324bdb9981bf14fccedeb",
+  "release": "v2.0.0",
+  "repo": "sierra-research/tau2-bench"
+ },
+ "taxonomy": {
+  "ASSERTION_NOT_CHECKABLE": "A gated assertion cannot be checked reliably from what the grader sees (e.g. a one-character substring, or an NL assertion about tool calls the judge cannot see).",
+  "GOLD_CONTRADICTS_POLICY": "The reference trajectory (or the outcome it implies) breaks the domain policy or the user scenario.",
+  "GOLD_NOT_EXECUTABLE": "A reference write action raises when replayed, so the target state is not the state the task describes.",
+  "ONE_OF_SEVERAL_VALID_END_STATES": "The reference trajectory fixes a value the scenario and policy leave open, so other valid end states are scored 0.",
+  "REWARD_IGNORES_REQUIREMENT": "The task states a requirement (an NL assertion, a communicate_info item, a policy step) that no component of the reward basis checks."
+ }
+}

@@ -92,7 +92,8 @@ def check_task(task: dict, db: dict) -> list[Finding]:
             continue
         ctype = chosen["source"]
         last4 = chosen.get("last_four")
-        explicitly = (last4 and last4 in text) or (ctype in named and len([m for m in methods.values() if m["source"] == ctype]) == 1)
+        brand = chosen.get("brand")
+        explicitly = (last4 and last4 in text) or (brand and re.search(rf"\b{re.escape(brand)}\b", text, re.I)) or (ctype in named and len([m for m in methods.values() if m["source"] == ctype]) == 1)
         original = order["payment_history"][0]["payment_method_id"] if order["payment_history"] else None
 
         if name == "return_delivered_order_items":

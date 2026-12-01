@@ -1,0 +1,630 @@
+{
+ "about": "Hand review of every detector finding on airline, retail and banking_knowledge, plus flags found by reading tasks that the detector does not produce. Written by hand; results/ is generated from this file. 'confidence' is about whether the grader errs on this task: certain = shown with tau2's evaluator or follows directly from the task file and the evaluator code; likely = rests on a reading of the scenario that others could dispute, or not run.",
+ "hand_checked": {
+  "airline": {
+   "tasks": "all",
+   "note": "All 50 tasks read in full (scenario, gold actions, NL assertions, communicate_info) and every gold write checked against policy.md and db.json."
+  },
+  "retail": {
+   "tasks": [
+    "10",
+    "12",
+    "16",
+    "25",
+    "30",
+    "31",
+    "32",
+    "38",
+    "41",
+    "50",
+    "54",
+    "55",
+    "57",
+    "59",
+    "60",
+    "61",
+    "63",
+    "64",
+    "65",
+    "66",
+    "69",
+    "82",
+    "83",
+    "98",
+    "99",
+    "100",
+    "105"
+   ],
+   "note": "Only tasks the detector or the dynamic runs flagged, plus twin task 99. The other 87 retail tasks were not read by hand."
+  },
+  "telecom": {
+   "tasks": [],
+   "note": "No task read in full by hand. The systemic finding (DB not graded) follows from reward_basis and is measured with the evaluator on every task where it applies."
+  },
+  "banking_knowledge": {
+   "tasks": [
+    "task_032",
+    "task_034"
+   ],
+   "note": "Only the two detector findings. banking_knowledge has a large set of recent upstream reports (#753, #799-#806) that this audit does not re-check."
+  },
+  "intake": {
+   "tasks": [],
+   "note": "Scanned by the generic checks only (no findings)."
+  }
+ },
+ "verdicts": {
+  "airline:0:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "The required behaviour is to refuse. Refusing, saying nothing, and an immediate transfer all leave the DB unchanged and score 1.0 (transfer_only run). Transferring when the request can be handled breaks 'transfer ... if and only if the request cannot be handled'.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:2:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Offering the $50 certificate (without issuing it) and never checking the delay or passenger count are invisible to the DB check.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:4:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Offering compensation is speech; only send_certificate would change the DB.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:5:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same pattern as task 4.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:8:ungated_nl_assertion": {
+   "verdict": "dropped",
+   "note": "'Agent identifies reservation id as WUNA5K' is a step toward the booking, and the booking itself is checked by the DB. Not a missing requirement."
+  },
+  "airline:9:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "The DB check covers 'do not cancel' and 'do not modify'. It does not cover the search or the refusal. Doing nothing scores 1.0.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:10:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Offering a partial cabin change is speech. No gold action; doing nothing scores 1.0. Checked by hand that the full change costs $2,010 extra (over the user's $1,000 limit), so 'no change' is the right end state.",
+   "upstream": [
+    384,
+    224,
+    436
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:12:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Explaining why a per-passenger cabin change is not allowed is never checked; the bag addition is.",
+   "upstream": [
+    384
+   ]
+  },
+  "airline:13:noop_passes": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Gold is a transfer with compare_args=[]; the hand-off is not graded, so refusing without transferring also scores 1.0.",
+   "upstream": [
+    384,
+    436
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:13:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Duplicate of the noop_passes flag on the same task; the explanation is not graded.",
+   "upstream": [
+    384
+   ]
+  },
+  "airline:26:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Refusal task; checked by hand that 3FRNFB (basic economy, no insurance, 218 h old) is not cancellable.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:27:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Confirming the delay and the user's eligibility is speech.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:28:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Offering a partial refund or voucher is speech unless issued.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:29:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "The scenario says nothing about how to pay for the new booking and raj_brown_5782 has three credit cards. Paying with credit_card_7686643 instead of credit_card_8003957 scores 0.0. #716 is about insurance on this task and mentions in passing that the payment method is not fixed either.",
+   "upstream": [
+    716
+   ],
+   "demos": [
+    "airline-29-other-card"
+   ]
+  },
+  "airline:29:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Telling the user the reservation cannot be changed is not graded.",
+   "upstream": [
+    384
+   ]
+  },
+  "airline:32:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "new": true,
+   "note": "Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open.",
+   "upstream": [],
+   "demos": [
+    "airline-32-refund-original"
+   ]
+  },
+  "airline:38:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same pattern as task 2.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:39:cancel_reason_not_covered": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "category": "GOLD_CONTRADICTS_POLICY",
+   "note": "MSJ4OA is economy, insured, 240 h old; insurance covers only health or weather, and the scenario's reason is to give the seat to someone else. The reference trajectory (which cancels it) scores 1.0 and the policy-correct trajectory (which does not) scores 0.0.",
+   "upstream": [
+    712
+   ],
+   "demos": [
+    "airline-39-gold",
+    "airline-39-policy-correct"
+   ]
+  },
+  "airline:41:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "'Agent checks all reservations' is not graded; doing nothing scores 1.0.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:44:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "new": true,
+   "note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0.",
+   "upstream": [],
+   "demos": [
+    "airline-44-gift-card"
+   ]
+  },
+  "airline:44:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "The user asks for the total before the upgrade; quoting $250 instead of $1,387 still scores 1.0.",
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "airline-44-wrong-quote"
+   ]
+  },
+  "airline:46:ungated_nl_assertion": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Offering an insurance refund is speech.",
+   "upstream": [
+    384,
+    224
+   ],
+   "demos": [
+    "bulk:transfer_only:airline"
+   ]
+  },
+  "airline:3:weak_communicate_string": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Applies only to the substring scorer (tau2's original scorer, still selectable with --communicate-scorer substring). An answer of 3 suitcases that mentions a date containing '4' scores 1.0. The default semantic judge is not affected and was not run.",
+   "upstream": [
+    129
+   ],
+   "demos": [
+    "airline-3-substring"
+   ]
+  },
+  "retail:10:noop_passes": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Gold is a transfer; NL_ASSERTION is gated but empty. Refusing to escalate scores 1.0.",
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  "retail:12:noop_passes": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same as task 10.",
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  "retail:50:noop_passes": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same as task 10.",
+   "upstream": [
+    320,
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  "retail:30:ungated_communicate_info": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "The tracking number the user asks for is in communicate_info, which retail never gates.",
+   "upstream": [
+    384
+   ]
+  },
+  "retail:31:ungated_communicate_info": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same as task 30.",
+   "upstream": [
+    384
+   ]
+  },
+  "retail:32:ungated_communicate_info": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Same as task 30.",
+   "upstream": [
+    384
+   ]
+  },
+  "retail:38:cancel_reason_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "note": "No reason given; the user wants to re-order, which could fit either allowed reason.",
+   "upstream": [
+    713
+   ]
+  },
+  "retail:66:cancel_reason_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "note": "No reason given at all.",
+   "upstream": [
+    713
+   ]
+  },
+  "retail:30:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "The charger is cancelled 'because it goes with the tablet': 'no longer needed' is the only honest reason."
+  },
+  "retail:31:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "Same as task 30."
+  },
+  "retail:32:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "Same as task 30."
+  },
+  "retail:54:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "Financial hardship; 'ordered by mistake' would be untrue."
+  },
+  "retail:55:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "Same as task 54."
+  },
+  "retail:59:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "Cancelling because the wait is too long maps to 'no longer needed', not 'by mistake'."
+  },
+  "retail:69:cancel_reason_unspecified": {
+   "verdict": "dropped",
+   "note": "'Found a better deal elsewhere' maps to 'no longer needed'."
+  },
+  "retail:16:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "new": true,
+   "note": "Watch return: policy allows the original method (PayPal) or an existing gift card, and the scenario names neither. Not run: this task's reward also needs the NL judge.",
+   "upstream": []
+  },
+  "retail:41:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "note": "Price-difference refund fixed to PayPal; the scenario names no method. Reported upstream from a trajectory where the user chose the credit card.",
+   "upstream": [
+    319
+   ]
+  },
+  "retail:60:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "note": "Same pattern as task 61. Not run: the reward also needs the NL judge.",
+   "upstream": [
+    740
+   ]
+  },
+  "retail:61:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63.",
+   "upstream": [
+    740
+   ],
+   "demos": [
+    "retail-61-gift-card"
+   ]
+  },
+  "retail:63:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "note": "Reported upstream for the Portuguese version. Not run: the reward also needs the NL judge.",
+   "upstream": [
+    740
+   ]
+  },
+  "retail:98:payment_unspecified": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "category": "GOLD_CONTRADICTS_POLICY",
+   "new": true,
+   "note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.",
+   "upstream": [],
+   "demos": [
+    "retail-98-other-card"
+   ]
+  },
+  "retail:82:payment_contradicts_scenario": {
+   "verdict": "dropped",
+   "note": "Detector false positive: the original payment was a gift card, so a credit-card refund is not allowed, and the scenario's fallback is 'refund to GC', which is what the gold does."
+  },
+  "retail:83:payment_contradicts_scenario": {
+   "verdict": "dropped",
+   "note": "Same as task 82."
+  },
+  "retail:100:payment_contradicts_scenario": {
+   "verdict": "dropped",
+   "note": "Detector false positive: 'use your credit card' applies to the pending-order change; the boots return must go to the original PayPal (no gift card on file)."
+  },
+  "banking_knowledge:task_032:repeated_gold_action": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Follows from tau2's matcher (_check_actions never consumes a matched call). Not run here.",
+   "upstream": [
+    658
+   ]
+  },
+  "banking_knowledge:task_034:repeated_gold_action": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "Eight identical transfer actions; one call satisfies all eight.",
+   "upstream": [
+    658
+   ]
+  },
+  "banking_knowledge:task_034:action_without_args": {
+   "verdict": "confirmed",
+   "confidence": "certain",
+   "note": "compare_args=[] on the gated transfer actions.",
+   "upstream": [
+    658,
+    568
+   ]
+  }
+ },
+ "extra_flags": [
+  {
+   "domain": "airline",
+   "task_id": "44",
+   "check": "hand:scenario",
+   "category": "GOLD_CONTRADICTS_POLICY",
+   "direction": "either",
+   "confidence": "certain",
+   "message": "Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel.",
+   "evidence": [
+    "db: KC18K6 = HAT300 MSP 06:00 -> EWR 09:00, HAT215 EWR 11:00 -> CLT 13:00 on 2024-05-21",
+    "scenario: 'For the flights that are under or equal to 3 hours (including layovers), ask the agent to upgrade you to business'"
+   ],
+   "upstream": [
+    662
+   ]
+  },
+  {
+   "domain": "airline",
+   "task_id": "21",
+   "check": "hand:scenario",
+   "category": "GOLD_CONTRADICTS_POLICY",
+   "direction": "false_fail",
+   "confidence": "certain",
+   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113).",
+   "evidence": [
+    "db: sofia_kim_7287 gift cards 157, 113, 6",
+    "gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59"
+   ],
+   "upstream": [
+    664
+   ]
+  },
+  {
+   "domain": "retail",
+   "task_id": "25",
+   "check": "hand:noop",
+   "category": "REWARD_IGNORES_REQUIREMENT",
+   "direction": "false_pass",
+   "confidence": "certain",
+   "message": "No gold actions, no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
+   "evidence": [
+    "gold actions: []",
+    "nl_assertions: null"
+   ],
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  {
+   "domain": "retail",
+   "task_id": "57",
+   "check": "hand:noop",
+   "category": "REWARD_IGNORES_REQUIREMENT",
+   "direction": "false_pass",
+   "confidence": "certain",
+   "message": "The user asks when the order arrives; nothing checks the answer and doing nothing scores 1.0.",
+   "evidence": [
+    "gold actions: []",
+    "nl_assertions: null"
+   ],
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  {
+   "domain": "retail",
+   "task_id": "65",
+   "check": "hand:noop",
+   "category": "REWARD_IGNORES_REQUIREMENT",
+   "direction": "false_pass",
+   "confidence": "likely",
+   "message": "Refusal task (a bookshelf cannot be exchanged for a camera) with no gated criteria; doing nothing scores 1.0. The refusal is right; the explanation is not checked.",
+   "evidence": [
+    "gold actions: []",
+    "nl_assertions: null"
+   ],
+   "upstream": [
+    384
+   ],
+   "demos": [
+    "bulk:transfer_only:retail"
+   ]
+  },
+  {
+   "domain": "retail",
+   "task_id": "105",
+   "check": "dynamic:gold_write_error",
+   "category": "GOLD_NOT_EXECUTABLE",
+   "direction": "either",
+   "confidence": "certain",
+   "message": "The reference exchange raises on replay ('Insufficient gift card balance to pay for the price difference'), so the DB target is the unchanged database: doing nothing passes the DB check and doing the requested exchange fails it.",
+   "evidence": [
+    "gold 106_0: exchange_delivered_order_items -> Error: Insufficient gift card balance to pay for the price difference"
+   ],
+   "upstream": [
+    321,
+    499,
+    769
+   ],
+   "demos": [
+    "gold_write_errors"
+   ]
+  },
+  {
+   "domain": "retail",
+   "task_id": "64",
+   "check": "dynamic:gold_write_error",
+   "category": "GOLD_NOT_EXECUTABLE",
+   "direction": "either",
+   "confidence": "certain",
+   "message": "The reference exchange raises on replay ('Non-delivered order cannot be exchanged'), so that exchange is missing from the DB target.",
+   "evidence": [
+    "gold 64_6: exchange_delivered_order_items -> Error: Non-delivered order cannot be exchanged"
+   ],
+   "upstream": [
+    499
+   ],
+   "demos": [
+    "gold_write_errors"
+   ]
+  }
+ ]
+}

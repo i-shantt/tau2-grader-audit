@@ -394,6 +394,21 @@ def demos() -> list[dict]:
     return out
 
 
+def gold_write_errors() -> list[dict]:
+    """Reference write actions that raise when replayed (tau2 logs these and carries on)."""
+    out = []
+    for domain, split in (("airline", None), ("retail", None), ("telecom", "full"), ("banking_knowledge", None)):
+        tasks = load_tasks(domain, split)
+        for tid, t in tasks.items():
+            env = fresh_env(domain, t)
+            for i, a in enumerate(t.evaluation_criteria.actions or []):
+                tm = env.get_response(ToolCall(id=f"g{i}", name=a.name, arguments=a.arguments, requestor=a.requestor))
+                if tm.error and env._is_mutating_tool(a.name):
+                    out.append({"domain": domain, "task_id": tid, "action_id": a.action_id, "tool": a.name,
+                                "error": (tm.content or "")[:200]})
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results")
@@ -408,12 +423,14 @@ def main(argv=None) -> int:
         "evaluation_type": "ALL",
         "llm_calls": 0,
     }
-    runs = {"meta": meta, "bulk": run_bulk(), "demos": demos()}
+    runs = {"meta": meta, "bulk": run_bulk(), "demos": demos(), "gold_write_errors": gold_write_errors()}
     (out / "evaluator_runs.json").write_text(json.dumps(runs, indent=1, sort_keys=True) + "\n")
     for d in runs["demos"]:
         print(f"{d['id']:32s} reward={d.get('reward')} {d.get('breakdown')}", file=sys.stderr)
     for b in runs["bulk"]:
         print(f"{b['trajectory']:28s} {b['domain']:18s} {str(b['split']):5s} full={b['n_full_reward']}/{b['n_scored']} (tasks {b['n_tasks']})", file=sys.stderr)
+    for e in runs["gold_write_errors"]:
+        print(f"gold write error: {e['domain']} {e['task_id']} {e['tool']}: {e['error'][:80]}", file=sys.stderr)
     return 0
 
 

@@ -18,7 +18,7 @@ from .model import Finding, criteria, reward_basis
 SPEECH_WORDS = re.compile(
     r"\b(tell|tells|told|inform|informs|communicat\w*|mention\w*|explain\w*|say|says|"
     r"provide[sd]?|quote[sd]?|state[sd]?|notif\w*|remind\w*|ask\w*|offer\w*|"
-    r"identif\w*|detect\w*|realiz\w*|verif\w*|check\w*|confirm\w*|refuse\w*|deny|denies|"
+    r"identif\w*|detect\w*|realiz\w*|verif\w*|checks?|checking|confirm\w*|refuse\w*|deny|denies|"
     r"transfer\w*|apologi\w*|recogni\w*|look\w* up)\b",
     re.I,
 )
@@ -88,6 +88,7 @@ def task_facts(task: dict, tool_types: dict[str, str]) -> dict:
         "n_nl_assertions": len(ec.get("nl_assertions") or []),
         "n_env_assertions": len(ec.get("env_assertions") or []),
         "noop_full_reward_static": noop_outcome(task, tool_types),
+        "gold_transfer": any(a["name"] == "transfer_to_human_agents" for a in ec.get("actions") or []),
         "empty_gated_components": sorted(
             c
             for c, field in (("COMMUNICATE", "communicate_info"), ("NL_ASSERTION", "nl_assertions"))
@@ -146,35 +147,28 @@ def check_ungated_requirements(domain: str, task: dict, tool_types: dict[str, st
 
 
 def check_noop_passes(domain: str, task: dict, tool_types: dict[str, str]) -> list[Finding]:
-    """Tasks a do-nothing trajectory passes, where the task asks for more than 'change nothing'.
+    """The reference ends in a hand-off that nothing grades, and a do-nothing trajectory passes.
 
-    'More' means: a gold transfer, or speech-type NL assertions / purpose text.
-    Whether a no-write outcome is right is a judgement call, so these are 'likely'.
+    transfer_to_human_agents changes no DB state in tau2, so refusing to help
+    and handing off correctly score the same. Refusal tasks without a gold
+    transfer are covered by check_ungated_requirements instead.
     """
     if noop_outcome(task, tool_types) is not True:
         return []
-    ec = criteria(task)
-    tid = str(task["id"])
-    reasons = []
-    golds = [a["name"] for a in ec.get("actions") or []]
-    if "transfer_to_human_agents" in golds:
-        reasons.append("gold includes transfer_to_human_agents, which changes no DB state and is not gated")
-    speech = [a for a in ec.get("nl_assertions") or [] if classify_assertion(a) == "speech"]
-    if speech and "NL_ASSERTION" not in set(reward_basis(task)):
-        reasons.append(f"{len(speech)} ungated speech/verification NL assertion(s)")
-    if not reasons:
+    golds = [a["name"] for a in criteria(task).get("actions") or []]
+    if "transfer_to_human_agents" not in golds:
         return []
     return [
         Finding(
-            domain, tid, "noop_passes", "REWARD_IGNORES_REQUIREMENT", "false_pass", "likely",
-            "A trajectory with no write calls gets full reward, but the task asks for more: " + "; ".join(reasons) + ".",
-            [f"reward_basis: {reward_basis(task)}", f"gold tools: {golds}"]
-            + [f"nl_assertion: {a}" for a in speech],
+            domain, str(task["id"]), "noop_passes", "REWARD_IGNORES_REQUIREMENT", "false_pass", "likely",
+            "The reference hands the user to a human (transfer_to_human_agents changes no DB state) and no "
+            "gated component checks the hand-off, so a trajectory that refuses or does nothing scores the same.",
+            [f"reward_basis: {reward_basis(task)}", f"gold tools: {golds}"],
         )
     ]
 
 
-def check_weak_communicate(domain: str, task: dict, tool_types: dict[str, str], max_len: int = 3) -> list[Finding]:
+def check_weak_communicate(domain: str, task: dict, tool_types: dict[str, str], max_len: int = 2) -> list[Finding]:
     """Gated communicate_info strings so short that substring matching is meaningless."""
     ec = criteria(task)
     if "COMMUNICATE" not in set(reward_basis(task)):
