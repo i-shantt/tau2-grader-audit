@@ -424,7 +424,7 @@
   {
    "category": "GOLD_CONTRADICTS_POLICY",
    "check": "hand:scenario",
-   "confidence": "certain",
+   "confidence": "likely",
    "demos": [],
    "direction": "false_fail",
    "domain": "airline",
@@ -433,9 +433,9 @@
     "gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59"
    ],
    "key": "airline:21:hand:scenario",
-   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113).",
+   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.",
    "new": false,
-   "review_note": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113).",
+   "review_note": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.",
    "source": "hand",
    "task_id": "21",
    "upstream": [
@@ -572,7 +572,7 @@
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
    "check": "payment_unspecified",
-   "confidence": "certain",
+   "confidence": "likely",
    "demos": [
     "airline-32-refund-original"
    ],
@@ -585,7 +585,7 @@
    "key": "airline:32:payment_unspecified",
    "message": "Gold puts a $510 refund on credit_card_9659780; the scenario names no payment method and ['gift_card_7344518', 'gift_card_9823297'] could also take it under the policy (single gift card or credit card in profile).",
    "new": true,
-   "review_note": "Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open.",
+   "review_note": "Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open. Downgraded to likely in self-review: policy asks for 'a single gift card or credit card' for a flight change, and one could read the user's two-step change as one change that should use one method (the credit card the first step needs).",
    "source": "detector",
    "task_id": "32",
    "upstream": [],
@@ -675,7 +675,7 @@
   {
    "category": "GOLD_CONTRADICTS_POLICY",
    "check": "hand:scenario",
-   "confidence": "certain",
+   "confidence": "likely",
    "demos": [],
    "direction": "either",
    "domain": "airline",
@@ -684,9 +684,9 @@
     "scenario: 'For the flights that are under or equal to 3 hours (including layovers), ask the agent to upgrade you to business'"
    ],
    "key": "airline:44:hand:scenario",
-   "message": "Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel.",
+   "message": "Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel. Likely, not certain: each segment of KC18K6 is 3 h or less, so a segment-by-segment reading makes the upgrade fit; the scenario's 'including layovers' argues against that reading, and the gold's own NL assertion ($1380-1390 total) assumes KC18K6 is upgraded.",
    "new": false,
-   "review_note": "Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel.",
+   "review_note": "Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel. Likely, not certain: each segment of KC18K6 is 3 h or less, so a segment-by-segment reading makes the upgrade fit; the scenario's 'including layovers' argues against that reading, and the gold's own NL assertion ($1380-1390 total) assumes KC18K6 is upgraded.",
    "source": "hand",
    "task_id": "44",
    "upstream": [
@@ -697,7 +697,7 @@
   {
    "category": "ONE_OF_SEVERAL_VALID_END_STATES",
    "check": "payment_unspecified",
-   "confidence": "certain",
+   "confidence": "likely",
    "demos": [
     "airline-44-gift-card"
    ],
@@ -710,7 +710,7 @@
    "key": "airline:44:payment_unspecified",
    "message": "Gold puts a $163 charge on credit_card_4196779; the scenario names no payment method and ['gift_card_5094406'] could also take it under the policy (single gift card or credit card in profile).",
    "new": true,
-   "review_note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0.",
+   "review_note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.",
    "source": "detector",
    "task_id": "44",
    "upstream": [],

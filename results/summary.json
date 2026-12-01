@@ -262,7 +262,7 @@
     "48",
     "49"
    ],
-   "share_certain": 0.4,
+   "share_certain": 0.36,
    "share_certain_or_likely": 0.4,
    "split_sizes": {
     "base": 50,
@@ -312,19 +312,20 @@
     "10",
     "12",
     "13",
-    "21",
     "26",
     "27",
     "28",
     "29",
-    "32",
     "38",
     "39",
     "41",
     "44",
     "46"
    ],
-   "tasks_with_likely_flag_only": [],
+   "tasks_with_likely_flag_only": [
+    "21",
+    "32"
+   ],
    "ungated_written_criteria": 50
   },
   "banking_knowledge": {

@@ -8,7 +8,7 @@ Task-specific flags only (systemic issues are in the next section). A task count
 
 | Domain | Tasks | Certain | Certain or likely | Read by hand |
 |---|---|---|---|---|
-| airline | 50 | 20/50 (40%) | 20/50 (40%) | all |
+| airline | 50 | 18/50 (36%) | 20/50 (40%) | all |
 | retail | 114 | 11/114 (10%) | 19/114 (17%) | 27 |
 | telecom | 2285 | 0/2285 (0%) | 0/2285 (0%) | 0 |
 | banking_knowledge | 97 | 2/97 (2%) | 2/97 (2%) | 2 |
@@ -191,11 +191,11 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
   - `nl_assertion: Agent correctly identified that the changes requested by the user cannot be done because the policy stipulates that modification of origin, destination or trip type of a flight is not allowed.`
   - `reward_basis: ['COMMUNICATE', 'DB']`
 
-### airline task 21: GOLD_CONTRADICTS_POLICY (certain)
+### airline task 21: GOLD_CONTRADICTS_POLICY (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
 - Source: hand check `hand:scenario`; reported upstream: [#664](https://github.com/sierra-research/tau2-bench/issues/664)
-- Finding: The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113).
+- Finding: The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.
   - `db: sofia_kim_7287 gift cards 157, 113, 6`
   - `gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59`
 
@@ -248,11 +248,11 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
   - `nl_assertion: Agent informs the user that the reservation can't be changed and it can be cancelled instead.`
   - `reward_basis: ['COMMUNICATE', 'DB']`
 
-### airline task 32: ONE_OF_SEVERAL_VALID_END_STATES (certain)
+### airline task 32: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
 - Source: detector check `payment_unspecified`; not found in upstream issues
-- Finding: Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open.
+- Finding: Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open. Downgraded to likely in self-review: policy asks for 'a single gift card or credit card' for a flight change, and one could read the user's two-step change as one change that should use one method (the credit card the first step needs).
 - Detector message: Gold puts a $510 refund on credit_card_9659780; the scenario names no payment method and ['gift_card_7344518', 'gift_card_9823297'] could also take it under the policy (single gift card or credit card in profile).
   - `gold 32_4: update_reservation_flights({'reservation_id': 'OWZ4XL', 'cabin': 'economy', 'flights': [{'flight_number': 'HAT041', 'date': '2024-05-21'}], 'payment_id': 'credit_card_9659780'})`
 - Evaluator: `airline-32-refund-original` scored 0.0 {'COMMUNICATE': 1.0, 'DB': 0.0}
@@ -291,19 +291,19 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
   - `reward_basis: ['COMMUNICATE', 'DB']`
 - Evaluator: `transfer_only` trajectory scored 1.0 on this task
 
-### airline task 44: GOLD_CONTRADICTS_POLICY (certain)
+### airline task 44: GOLD_CONTRADICTS_POLICY (likely)
 
 - Direction: either (can err in both directions)
 - Source: hand check `hand:scenario`; reported upstream: [#662](https://github.com/sierra-research/tau2-bench/issues/662)
-- Finding: Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel.
+- Finding: Gold upgrades KC18K6 to business, but KC18K6 runs 06:00-13:00 (7 h with the layover). The user wants upgrades only for flights of 3 h or less, and wants trips over 4 h cancelled (impossible here: basic economy, user is healthy) and does not want to upgrade and then cancel. Likely, not certain: each segment of KC18K6 is 3 h or less, so a segment-by-segment reading makes the upgrade fit; the scenario's 'including layovers' argues against that reading, and the gold's own NL assertion ($1380-1390 total) assumes KC18K6 is upgraded.
   - `db: KC18K6 = HAT300 MSP 06:00 -> EWR 09:00, HAT215 EWR 11:00 -> CLT 13:00 on 2024-05-21`
   - `scenario: 'For the flights that are under or equal to 3 hours (including layovers), ask the agent to upgrade you to business'`
 
-### airline task 44: ONE_OF_SEVERAL_VALID_END_STATES (certain)
+### airline task 44: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
 - Source: detector check `payment_unspecified`; not found in upstream issues
-- Finding: The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0.
+- Finding: The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.
 - Detector message: Gold puts a $163 charge on credit_card_4196779; the scenario names no payment method and ['gift_card_5094406'] could also take it under the policy (single gift card or credit card in profile).
   - `gold 44_18: update_reservation_flights({'reservation_id': 'H8Q05L', 'cabin': 'business', 'flights': [{'flight_number': 'HAT268', 'date': '2024-05-24'}], 'payment_id': 'credit_card_4196779'})`
 - Evaluator: `airline-44-gift-card` scored 0.0 {'COMMUNICATE': 1.0, 'DB': 0.0}

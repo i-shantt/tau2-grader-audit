@@ -4,11 +4,11 @@ tau2-bench scores an agent by comparing the final database to a target, plus a f
 
 ## Findings
 
-**1. On airline, 20 of 50 tasks (40%) have a grader flag I could confirm.** I read all 50 tasks by hand.
+**1. On airline, 20 of 50 tasks (40%) have a grader flag: 18 certain, 2 likely.** I read all 50 tasks by hand.
 
 - 16 tasks state a requirement that no part of the reward checks. Most are refusal tasks where the agent must explain or verify something. On these, a trajectory whose only action is a transfer to a human scores 1.0. Across the domain, that transfer-only trajectory scores 1.0 on 23 of 50 tasks. Only one of the 23 expects a transfer.
-- 3 tasks reward or require a reference trajectory that breaks the policy or the scenario (21, 39, 44).
-- 3 tasks reject a correct trajectory because the reference fixes a payment choice the scenario leaves open (29, 32, 44).
+- 3 tasks reward or require a reference trajectory that breaks the policy or the scenario: 39 (certain), 21 and 44 (likely).
+- 3 tasks reject a correct trajectory because the reference fixes a payment choice the scenario leaves open: 29 (certain), 32 and 44 (likely, because the policy's "single gift card or credit card" can be read as one method per request).
 - Most of this was already reported upstream, much of it in [#384](https://github.com/sierra-research/tau2-bench/issues/384). The payment flags on tasks 32 and 44 are not in the issue tracker.
 
 **2. On retail, 19 of 114 tasks have a flag: 11 certain, 8 likely.** This is a lower bound. I read only the 27 tasks the detector or the dynamic runs pointed to.
@@ -30,10 +30,10 @@ Every number above comes from code in this repo. The single-task claims were run
 | airline 39 | reference: cancels MSJ4OA, an insured economy booking, for a reason insurance does not cover | 0 | 1.0 |
 | airline 39 | same, without that cancellation (what the policy allows) | 1 | 0.0 |
 | airline 44 | reference upgrades, but the agent quotes $250 when the real total is $1,387 | 0 | 1.0 |
-| airline 44 | reference, but the $163 upgrade is paid with the user's $274 gift card | 1 | 0.0 |
-| airline 32 | reference, but the $510 refund goes to the card the booking was paid with | 1 | 0.0 |
+| airline 44 | reference, but the $163 upgrade is paid with the user's $274 gift card | 1 (likely) | 0.0 |
+| airline 32 | reference, but the $510 refund goes to the card the booking was paid with | 1 (likely) | 0.0 |
 | airline 29 | reference, but paid with another of the user's three credit cards | 1 | 0.0 |
-| retail 98 | refunds go to "the other card", as the scenario asks | 1 | 0.0 |
+| retail 98 | refunds go to "the other card", as the scenario asks | 1 (likely) | 0.0 |
 | retail 61 | price-difference refund goes to the gift card instead of PayPal | 1 | 0.0 |
 | airline 3 | says 3 suitcases instead of 4, mentions a date containing "4" (substring scorer only) | 0 | 1.0 |
 
@@ -47,6 +47,7 @@ The full list, with task ids, the evidence line for each flag, confidence and up
 - **Not measured:** how often real agents produce these trajectories. That needs paid model runs. A ready-to-run script and plan are in [experiments/](experiments/PLAN.md). The pilot is 49 simulations, roughly 8M tokens.
 - **Confidence:** "certain" means I ran the trajectory through the evaluator, or the result follows directly from the task file and the evaluator code. "likely" means it rests on a reading of the scenario someone could dispute, or I could not score it without the LLM judge.
 - **Hand checking:** all 50 airline tasks; 27 retail tasks; 2 banking_knowledge tasks; no telecom or intake task in full. Telecom's flag is systemic and is measured on every applicable task.
+- **Self-review:** after the first pass I re-read every confirmed flag against the task file, policy and database. Four flags were downgraded from certain to likely (airline 21, 32, 44 payment, 44 KC18K6). None were dropped at that stage. An independent reviewer agent was started but cut off by a network failure, so this second pass is mine, not an outside one.
 - **Upstream:** I checked all 244 tau2-bench issues and the commits after v2.0.0. There are no task-data or grader commits on `main` after the release. 39 of my 46 confirmed flags were already reported for the same task. Each flag credits its issue.
 
 ## The detector
