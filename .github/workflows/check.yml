@@ -1,0 +1,31 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: make check
+      - name: Committed results match a fresh rebuild
+        run: git diff --exit-code -- results
+
+  # Re-scores every constructed trajectory with tau2-bench's own evaluator at the
+  # pinned commit. No API keys are configured and the harness blocks model calls.
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: make tau2-env
+      - run: make evaluate
+      - run: make report
+      - name: Evaluator results match the committed ones
+        run: git diff --exit-code -- results
