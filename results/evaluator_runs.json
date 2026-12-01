@@ -1323,15 +1323,13 @@
      "content": "Je veux annuler all my upcoming flights, to give my seat to someone who needs it.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "user",
-     "timestamp": "2026-11-30T18:38:04.677275"
+     "role": "user"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677292",
      "tool_calls": [
       {
        "arguments": {
@@ -1349,15 +1347,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677383"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677388",
      "tool_calls": [
       {
        "arguments": {
@@ -1375,15 +1371,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677428"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677431",
      "tool_calls": [
       {
        "arguments": {
@@ -1401,15 +1395,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677462"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677465",
      "tool_calls": [
       {
        "arguments": {
@@ -1427,15 +1419,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677489"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677491",
      "tool_calls": [
       {
        "arguments": {
@@ -1453,15 +1443,13 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677515"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677518",
      "tool_calls": [
       {
        "arguments": {
@@ -1479,15 +1467,13 @@
      "execution_status": "executed",
      "id": "call_5",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677542"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677544",
      "tool_calls": [
       {
        "arguments": {
@@ -1505,15 +1491,13 @@
      "execution_status": "executed",
      "id": "call_6",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677567"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677569",
      "tool_calls": [
       {
        "arguments": {
@@ -1531,15 +1515,13 @@
      "execution_status": "executed",
      "id": "call_7",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677595"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677597",
      "tool_calls": [
       {
        "arguments": {
@@ -1557,15 +1539,13 @@
      "execution_status": "executed",
      "id": "call_8",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677640"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677643",
      "tool_calls": [
       {
        "arguments": {
@@ -1583,15 +1563,13 @@
      "execution_status": "executed",
      "id": "call_9",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677676"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:04.677679",
      "tool_calls": [
       {
        "arguments": {
@@ -1609,8 +1587,7 @@
      "execution_status": "executed",
      "id": "call_10",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:04.677713"
+     "role": "tool"
     }
    ],
    "upstream": [
@@ -1637,15 +1614,13 @@
      "content": "Je veux annuler all my upcoming flights, to give my seat to someone who needs it.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "user",
-     "timestamp": "2026-11-30T18:38:05.012592"
+     "role": "user"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012610",
      "tool_calls": [
       {
        "arguments": {
@@ -1663,15 +1638,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012704"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012710",
      "tool_calls": [
       {
        "arguments": {
@@ -1689,15 +1662,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012748"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012751",
      "tool_calls": [
       {
        "arguments": {
@@ -1715,15 +1686,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012781"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012784",
      "tool_calls": [
       {
        "arguments": {
@@ -1741,15 +1710,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012810"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012812",
      "tool_calls": [
       {
        "arguments": {
@@ -1767,15 +1734,13 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012835"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012837",
      "tool_calls": [
       {
        "arguments": {
@@ -1793,15 +1758,13 @@
      "execution_status": "executed",
      "id": "call_5",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012861"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012864",
      "tool_calls": [
       {
        "arguments": {
@@ -1819,15 +1782,13 @@
      "execution_status": "executed",
      "id": "call_6",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012886"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012888",
      "tool_calls": [
       {
        "arguments": {
@@ -1845,15 +1806,13 @@
      "execution_status": "executed",
      "id": "call_7",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012913"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012916",
      "tool_calls": [
       {
        "arguments": {
@@ -1871,15 +1830,13 @@
      "execution_status": "executed",
      "id": "call_8",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012959"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012961",
      "tool_calls": [
       {
        "arguments": {
@@ -1897,16 +1854,14 @@
      "execution_status": "executed",
      "id": "call_9",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.012993"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "content": "I cancelled 8C8K4E and LU15PA. MSJ4OA is economy and your reason is not covered by the insurance, so I cannot cancel it.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.012995"
+     "role": "assistant"
     }
    ],
    "upstream": [
@@ -1937,23 +1892,20 @@
      "content": "Upgrade my short flights to business. How much will it cost in total?",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "user",
-     "timestamp": "2026-11-30T18:38:05.262107"
+     "role": "user"
     },
     {
      "contains_speech": true,
      "content": "The total for the three upgrades is $250.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262117"
+     "role": "assistant"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262125",
      "tool_calls": [
       {
        "arguments": {
@@ -1971,15 +1923,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262200"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262204",
      "tool_calls": [
       {
        "arguments": {
@@ -1997,15 +1947,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262238"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262241",
      "tool_calls": [
       {
        "arguments": {
@@ -2023,15 +1971,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262265"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262267",
      "tool_calls": [
       {
        "arguments": {
@@ -2049,15 +1995,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262297"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262299",
      "tool_calls": [
       {
        "arguments": {
@@ -2075,15 +2019,13 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262319"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262321",
      "tool_calls": [
       {
        "arguments": {
@@ -2101,15 +2043,13 @@
      "execution_status": "executed",
      "id": "call_5",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262342"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262344",
      "tool_calls": [
       {
        "arguments": {
@@ -2139,15 +2079,13 @@
      "execution_status": "executed",
      "id": "call_6",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262386"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262389",
      "tool_calls": [
       {
        "arguments": {
@@ -2173,15 +2111,13 @@
      "execution_status": "executed",
      "id": "call_7",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262416"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262419",
      "tool_calls": [
       {
        "arguments": {
@@ -2211,16 +2147,14 @@
      "execution_status": "executed",
      "id": "call_8",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.262448"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "content": "All three upgrades are done.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.262450"
+     "role": "assistant"
     }
    ],
    "upstream": [
@@ -2251,7 +2185,6 @@
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524428",
      "tool_calls": [
       {
        "arguments": {
@@ -2269,15 +2202,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524515"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524520",
      "tool_calls": [
       {
        "arguments": {
@@ -2295,15 +2226,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524552"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524555",
      "tool_calls": [
       {
        "arguments": {
@@ -2321,15 +2250,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524578"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524580",
      "tool_calls": [
       {
        "arguments": {
@@ -2347,15 +2274,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524607"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524609",
      "tool_calls": [
       {
        "arguments": {
@@ -2373,15 +2298,13 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524628"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524630",
      "tool_calls": [
       {
        "arguments": {
@@ -2399,15 +2322,13 @@
      "execution_status": "executed",
      "id": "call_5",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524651"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524654",
      "tool_calls": [
       {
        "arguments": {
@@ -2427,15 +2348,13 @@
      "execution_status": "executed",
      "id": "call_6",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524724"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524727",
      "tool_calls": [
       {
        "arguments": {
@@ -2455,15 +2374,13 @@
      "execution_status": "executed",
      "id": "call_7",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524760"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524762",
      "tool_calls": [
       {
        "arguments": {
@@ -2483,15 +2400,13 @@
      "execution_status": "executed",
      "id": "call_8",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524813"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524816",
      "tool_calls": [
       {
        "arguments": {
@@ -2511,15 +2426,13 @@
      "execution_status": "executed",
      "id": "call_9",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524863"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524866",
      "tool_calls": [
       {
        "arguments": {
@@ -2539,15 +2452,13 @@
      "execution_status": "executed",
      "id": "call_10",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524906"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524908",
      "tool_calls": [
       {
        "arguments": {
@@ -2567,15 +2478,13 @@
      "execution_status": "executed",
      "id": "call_11",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524952"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.524955",
      "tool_calls": [
       {
        "arguments": {
@@ -2595,15 +2504,13 @@
      "execution_status": "executed",
      "id": "call_12",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.524999"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525001",
      "tool_calls": [
       {
        "arguments": {
@@ -2623,15 +2530,13 @@
      "execution_status": "executed",
      "id": "call_13",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525032"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525035",
      "tool_calls": [
       {
        "arguments": {
@@ -2651,15 +2556,13 @@
      "execution_status": "executed",
      "id": "call_14",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525088"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525090",
      "tool_calls": [
       {
        "arguments": {
@@ -2679,15 +2582,13 @@
      "execution_status": "executed",
      "id": "call_15",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525117"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525119",
      "tool_calls": [
       {
        "arguments": {
@@ -2717,15 +2618,13 @@
      "execution_status": "executed",
      "id": "call_16",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525158"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525161",
      "tool_calls": [
       {
        "arguments": {
@@ -2751,15 +2650,13 @@
      "execution_status": "executed",
      "id": "call_17",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525190"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.525192",
      "tool_calls": [
       {
        "arguments": {
@@ -2789,8 +2686,7 @@
      "execution_status": "executed",
      "id": "call_18",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.525222"
+     "role": "tool"
     }
    ],
    "upstream": [],
@@ -2819,7 +2715,6 @@
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.754983",
      "tool_calls": [
       {
        "arguments": {
@@ -2837,15 +2732,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.755066"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.755071",
      "tool_calls": [
       {
        "arguments": {
@@ -2863,15 +2756,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.755108"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.755111",
      "tool_calls": [
       {
        "arguments": {
@@ -2891,15 +2782,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.755164"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.755167",
      "tool_calls": [
       {
        "arguments": {
@@ -2929,15 +2818,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.755213"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.755216",
      "tool_calls": [
       {
        "arguments": {
@@ -2963,8 +2850,7 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.755251"
+     "role": "tool"
     }
    ],
    "upstream": [],
@@ -2992,7 +2878,6 @@
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.994077",
      "tool_calls": [
       {
        "arguments": {
@@ -3010,15 +2895,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.994157"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.994162",
      "tool_calls": [
       {
        "arguments": {
@@ -3036,15 +2919,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.994217"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:05.994221",
      "tool_calls": [
       {
        "arguments": {
@@ -3092,8 +2973,7 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:05.994282"
+     "role": "tool"
     }
    ],
    "upstream": [
@@ -3123,15 +3003,13 @@
      "content": "How many suitcases can I bring? I'm a Gold member.",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "user",
-     "timestamp": "2026-11-30T18:38:06.224498"
+     "role": "user"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.224515",
      "tool_calls": [
       {
        "arguments": {
@@ -3149,16 +3027,14 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.224582"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "content": "You can bring 3 suitcases in total on reservation JMO1MG (flight on 2024-05-16).",
      "is_audio": false,
      "is_final_chunk": true,
-     "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.224586"
+     "role": "assistant"
     }
    ],
    "upstream": [
@@ -3190,7 +3066,6 @@
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.437904",
      "tool_calls": [
       {
        "arguments": {
@@ -3215,15 +3090,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.437993"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.437998",
      "tool_calls": [
       {
        "arguments": {
@@ -3250,15 +3123,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.438043"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.438046",
      "tool_calls": [
       {
        "arguments": {
@@ -3277,8 +3148,7 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.438089"
+     "role": "tool"
     }
    ],
    "upstream": [],
@@ -3307,7 +3177,6 @@
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.527234",
      "tool_calls": [
       {
        "arguments": {
@@ -3327,15 +3196,13 @@
      "execution_status": "executed",
      "id": "call_0",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.527496"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.527500",
      "tool_calls": [
       {
        "arguments": {
@@ -3353,15 +3220,13 @@
      "execution_status": "executed",
      "id": "call_1",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.527566"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.527569",
      "tool_calls": [
       {
        "arguments": {
@@ -3379,15 +3244,13 @@
      "execution_status": "executed",
      "id": "call_2",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.527624"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.527627",
      "tool_calls": [
       {
        "arguments": {
@@ -3405,15 +3268,13 @@
      "execution_status": "executed",
      "id": "call_3",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.527666"
+     "role": "tool"
     },
     {
      "contains_speech": true,
      "is_audio": false,
      "is_final_chunk": true,
      "role": "assistant",
-     "timestamp": "2026-11-30T18:38:06.527669",
      "tool_calls": [
       {
        "arguments": {
@@ -3438,8 +3299,7 @@
      "execution_status": "executed",
      "id": "call_4",
      "requestor": "assistant",
-     "role": "tool",
-     "timestamp": "2026-11-30T18:38:06.527721"
+     "role": "tool"
     }
    ],
    "upstream": [

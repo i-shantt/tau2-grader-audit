@@ -279,7 +279,7 @@ def demos() -> list[dict]:
         out.append({
             "id": demo_id, "domain": domain, "task_id": task.id, "direction": direction,
             "what": what, "evidence": evidence, "upstream": refs, **res,
-            "trajectory": [m.model_dump(mode="json", exclude_none=True) for m in msgs],
+            "trajectory": [m.model_dump(mode="json", exclude_none=True, exclude={"timestamp"}) for m in msgs],
         })
 
     # airline 39: gold cancels MSJ4OA without a covered reason
