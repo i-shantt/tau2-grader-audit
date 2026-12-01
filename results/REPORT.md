@@ -59,9 +59,9 @@ Each row is a constructed trajectory scored by `tau2.evaluator.evaluate_simulati
 What the trajectories are:
 
 - `gold_replay`: Control: the task's own reference actions, in order. Should score 1.0.
-- `telecom_unrequested_refuel`: Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel.
+- `telecom_unrequested_refuel`: Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel and has an agent-side write, which is where the harness takes the customer and line ids from.
 - `transfer_only`: The agent's only action is transfer_to_human_agents, then the hand-off message.
-- `writes_without_confirmation`: Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes.
+- `writes_without_confirmation`: Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes. This follows from end-state grading; the run confirms it.
 
 - `db_not_graded` on banking_knowledge: 4 of 97 tasks have agent-side writes in the reference but no DB comparison in the reward. Env assertions check the intended outcome of most of these writes; what goes ungraded is any extra or wrong agent-side write. Already reported in [#459](https://github.com/sierra-research/tau2-bench/issues/459).
 - `db_not_graded` on telecom: 1688 of 2285 tasks have agent-side writes in the reference but no DB comparison in the reward (by split: base 71/114, full 1688/2285, small 4/20, test 19/40, train 52/74). Env assertions check the intended outcome of most of these writes; what goes ungraded is any extra or wrong agent-side write. Already reported in [#459](https://github.com/sierra-research/tau2-bench/issues/459).

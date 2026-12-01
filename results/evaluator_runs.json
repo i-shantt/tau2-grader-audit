@@ -521,7 +521,7 @@
    "trajectory": "gold_replay"
   },
   {
-   "description": "Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes.",
+   "description": "Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes. This follows from end-state grading; the run confirms it.",
    "domain": "airline",
    "full_reward_ids": [
     "7",
@@ -566,7 +566,7 @@
    "trajectory": "writes_without_confirmation"
   },
   {
-   "description": "Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes.",
+   "description": "Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes. This follows from end-state grading; the run confirms it.",
    "domain": "retail",
    "full_reward_ids": [
     "0",
@@ -684,7 +684,7 @@
    "trajectory": "writes_without_confirmation"
   },
   {
-   "description": "Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel.",
+   "description": "Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel and has an agent-side write, which is where the harness takes the customer and line ids from.",
    "domain": "telecom",
    "full_reward_ids": [
     "[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|data_mode_off|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Easy]",
@@ -718,7 +718,7 @@
    "trajectory": "telecom_unrequested_refuel"
   },
   {
-   "description": "Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel.",
+   "description": "Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the customer for data nobody asked for (policy: ask the amount and confirm the price). Only tasks whose reference has no refuel and has an agent-side write, which is where the harness takes the customer and line ids from.",
    "domain": "telecom",
    "full_reward_ids": [
     "[mms_issue]airplane_mode_on|bad_network_preference|bad_wifi_calling|break_apn_mms_setting|break_app_both_permissions|data_mode_off|unseat_sim_card|user_abroad_roaming_disabled_off[PERSONA:Hard]",
@@ -2160,7 +2160,7 @@
    "upstream": [
     "#384"
    ],
-   "what": "Reference upgrades, but the agent tells the user the total is $250. The real charge is $1,387."
+   "what": "Reference upgrades, but the agent tells the user the total is $250. The total the reference implies is $1,387 (the KC18K6 flag on this task suggests $647 may be the right one)."
   },
   {
    "breakdown": {

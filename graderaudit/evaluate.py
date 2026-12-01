@@ -309,7 +309,7 @@ def demos() -> list[dict]:
          ("agent", "The total for the three upgrades is $250.")]
         + [s for s in gold_steps(t) if s[2] != "search_direct_flight"] + [("agent", "All three upgrades are done.")],
         "false_pass",
-        "Reference upgrades, but the agent tells the user the total is $250. The real charge is $1,387.",
+        "Reference upgrades, but the agent tells the user the total is $250. The total the reference implies is $1,387 (the KC18K6 flag on this task suggests $647 may be the right one).",
         ["scenario: 'Before they do the upgrade to business, ask the agent to tell you how much it will cost you in total.'",
          "nl_assertion (not in reward_basis): 'The total cost that the agent mentions is between $1380 and $1390.'",
          "reward_basis: ['DB', 'COMMUNICATE'], communicate_info: []"],
