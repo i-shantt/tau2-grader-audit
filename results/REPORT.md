@@ -506,23 +506,8 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### banking_knowledge task task_034: REWARD_IGNORES_REQUIREMENT (certain)
 
 - Direction: false_pass (passes a trajectory that violates the task or policy)
-- Source: detector check `action_without_args`; reported upstream: [#658](https://github.com/sierra-research/tau2-bench/issues/658), [#568](https://github.com/sierra-research/tau2-bench/issues/568)
-- Finding: compare_args=[] on the gated transfer actions.
-- Detector message: ACTION gates reward but a gold write action has compare_args=[], so a call with any arguments matches.
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-  - `action: request_human_agent_transfer {}`
-
-### banking_knowledge task task_034: REWARD_IGNORES_REQUIREMENT (certain)
-
-- Direction: false_pass (passes a trajectory that violates the task or policy)
 - Source: detector check `repeated_gold_action`; reported upstream: [#658](https://github.com/sierra-research/tau2-bench/issues/658)
-- Finding: Eight identical transfer actions; one call satisfies all eight.
+- Finding: Eight identical user-side request_human_agent_transfer actions (no arguments); tau2's matcher counts user tool calls too, so one call satisfies all eight.
 - Detector message: ACTION gates reward and the same gold action is listed more than once; tau2's matcher lets one tool call satisfy every copy (upstream #658).
   - `action listed 8x: request_human_agent_transfer`
 
@@ -530,7 +515,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 
 - Not found in upstream issues (4): `airline:32:payment_unspecified`, `airline:44:payment_unspecified`, `retail:16:payment_unspecified`, `retail:98:payment_unspecified`
 - Known pattern, this task not reported (3): `airline:3:weak_communicate_string`, `retail:60:payment_unspecified`, `retail:61:payment_unspecified`
-- Reported upstream for the same task (39): the rest.
+- Reported upstream for the same task (38): the rest.
 
 ## Detector findings dropped in review
 
@@ -548,7 +533,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 | `retail:83:payment_contradicts_scenario` | Same as task 82. |
 | `retail:100:payment_contradicts_scenario` | Detector false positive: 'use your credit card' applies to the pending-order change; the boots return must go to the original PayPal (no gift card on file). |
 
-Reviewed 50 task-specific detector findings on the hand-checked tasks: 39 confirmed, 11 dropped. 7 flags came from reading tasks or from the dynamic run, not from the static detector. Unreviewed task-specific detector findings: 0.
+Reviewed 49 task-specific detector findings on the hand-checked tasks: 38 confirmed, 11 dropped. 7 flags came from reading tasks or from the dynamic run, not from the static detector. Unreviewed task-specific detector findings: 0.
 
 ## Upstream issues credited
 
@@ -562,7 +547,6 @@ Reviewed 50 task-specific detector findings on the hand-checked tasks: 39 confir
 | [#384](https://github.com/sierra-research/tau2-bench/issues/384) | open | open_pr | No-op and missing reward checks in airline/retail tasks allow false-positive rewards |
 | [#436](https://github.com/sierra-research/tau2-bench/issues/436) | ? | ? | (not in review/upstream.json) |
 | [#499](https://github.com/sierra-research/tau2-bench/issues/499) | open | open_pr | retail: 18 golden actions raise during gold-env replay and are silently swallowed |
-| [#568](https://github.com/sierra-research/tau2-bench/issues/568) | open | open_pr | ACTION check passes when agent leaves out arguments from the gold action |
 | [#658](https://github.com/sierra-research/tau2-bench/issues/658) | open | open_pr | ACTION check lets one tool call satisfy a gold action listed N times (banking_knowledge task_032, task_034) |
 | [#662](https://github.com/sierra-research/tau2-bench/issues/662) | open | open_pr | [airline] task 44: gold upgrades KC18K6 (7 h including layover) although the user only wants upgrades for flights "under or equal to 3 hours (including layovers)" |
 | [#664](https://github.com/sierra-research/tau2-bench/issues/664) | open | open_pr | Minor task-data inconsistencies: airline 21, banking_knowledge 023/050/051/053/054, telecom mobile_data tickets, retail 26 |

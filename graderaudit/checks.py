@@ -194,12 +194,19 @@ def check_action_basis(domain: str, task: dict, tool_types: dict[str, str]) -> l
     out = []
     tid = str(task["id"])
     acts = criteria(task).get("actions") or []
-    free = [a for a in acts if a.get("compare_args") == [] and tool_types.get(a["name"]) == "WRITE"]
+    # Only agent-side writes whose gold call has arguments: an empty compare_args on a
+    # no-argument tool, or on a user-side action, constrains nothing that could be missed.
+    free = [
+        a for a in acts
+        if a.get("compare_args") == [] and tool_types.get(a["name"]) == "WRITE"
+        and a.get("arguments") and a.get("requestor", "assistant") == "assistant"
+    ]
     if free:
         out.append(
             Finding(
                 domain, tid, "action_without_args", "REWARD_IGNORES_REQUIREMENT", "false_pass", "certain",
-                "ACTION gates reward but a gold write action has compare_args=[], so a call with any arguments matches.",
+                "ACTION gates reward but an agent-side gold write with arguments has compare_args=[], so a call "
+                "with any arguments matches.",
                 [f"action: {a['name']} {a.get('arguments')}" for a in free],
             )
         )

@@ -1,9 +1,9 @@
 {
  "detector_review": {
-  "confirmed": 39,
+  "confirmed": 38,
   "dropped": 11,
   "extra_flags_not_from_detector": 7,
-  "reviewed": 50,
+  "reviewed": 49,
   "unreviewed_task_specific": 0
  },
  "evaluator": {
@@ -210,7 +210,6 @@
    "airline:5:ungated_nl_assertion",
    "airline:9:ungated_nl_assertion",
    "banking_knowledge:task_032:repeated_gold_action",
-   "banking_knowledge:task_034:action_without_args",
    "banking_knowledge:task_034:repeated_gold_action",
    "retail:105:dynamic:gold_write_error",
    "retail:10:noop_passes",

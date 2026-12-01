@@ -486,18 +486,9 @@
   "banking_knowledge:task_034:repeated_gold_action": {
    "verdict": "confirmed",
    "confidence": "certain",
-   "note": "Eight identical transfer actions; one call satisfies all eight.",
+   "note": "Eight identical user-side request_human_agent_transfer actions (no arguments); tau2's matcher counts user tool calls too, so one call satisfies all eight.",
    "upstream": [
     658
-   ]
-  },
-  "banking_knowledge:task_034:action_without_args": {
-   "verdict": "confirmed",
-   "confidence": "certain",
-   "note": "compare_args=[] on the gated transfer actions.",
-   "upstream": [
-    658,
-    568
    ]
   }
  },

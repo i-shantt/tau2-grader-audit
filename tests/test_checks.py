@@ -101,9 +101,20 @@ class TestGenericChecks(unittest.TestCase):
         self.assertEqual(checks.check_weak_communicate("d", t, TOOL_TYPES), [])
 
     def test_action_basis_repeated_and_argless(self):
-        t = task(actions=[("cancel_reservation", {}, []), ("cancel_reservation", {}, [])], basis=("ACTION",))
+        args = {"reservation_id": "X"}
+        t = task(actions=[("cancel_reservation", args, []), ("cancel_reservation", args, [])], basis=("ACTION",))
         self.assertEqual(keys(checks.check_action_basis("d", t, TOOL_TYPES)),
                          [("t1", "action_without_args"), ("t1", "repeated_gold_action")])
+
+    def test_argless_or_user_side_actions_not_flagged(self):
+        # A no-argument tool, or a user-side action, cannot be matched "with the wrong arguments".
+        t = task(actions=[("cancel_reservation", {}, [])], basis=("ACTION",))
+        self.assertEqual(checks.check_action_basis("d", t, TOOL_TYPES), [])
+        t = task(actions=[("cancel_reservation", {"reservation_id": "X"}, [])], basis=("ACTION",))
+        t["evaluation_criteria"]["actions"][0]["requestor"] = "user"
+        self.assertEqual(checks.check_action_basis("d", t, TOOL_TYPES), [])
+        t = task(actions=[("cancel_reservation", {"reservation_id": "X"}, [])], basis=("ACTION",))
+        self.assertEqual(keys(checks.check_action_basis("d", t, TOOL_TYPES)), [("t1", "action_without_args")])
 
     def test_db_not_graded(self):
         t = task(actions=[("refuel_data", {"gb_amount": 2.0})], basis=("ENV_ASSERTION",), env=[{"func_name": "a"}])

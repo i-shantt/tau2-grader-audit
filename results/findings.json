@@ -1233,36 +1233,6 @@
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
-   "check": "action_without_args",
-   "confidence": "certain",
-   "demos": [],
-   "detector_confidence": "certain",
-   "direction": "false_pass",
-   "domain": "banking_knowledge",
-   "evidence": [
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}",
-    "action: request_human_agent_transfer {}"
-   ],
-   "key": "banking_knowledge:task_034:action_without_args",
-   "message": "ACTION gates reward but a gold write action has compare_args=[], so a call with any arguments matches.",
-   "new": false,
-   "review_note": "compare_args=[] on the gated transfer actions.",
-   "source": "detector",
-   "task_id": "task_034",
-   "upstream": [
-    658,
-    568
-   ],
-   "upstream_scope": "task"
-  },
-  {
-   "category": "REWARD_IGNORES_REQUIREMENT",
    "check": "repeated_gold_action",
    "confidence": "certain",
    "demos": [],
@@ -1275,7 +1245,7 @@
    "key": "banking_knowledge:task_034:repeated_gold_action",
    "message": "ACTION gates reward and the same gold action is listed more than once; tau2's matcher lets one tool call satisfy every copy (upstream #658).",
    "new": false,
-   "review_note": "Eight identical transfer actions; one call satisfies all eight.",
+   "review_note": "Eight identical user-side request_human_agent_transfer actions (no arguments); tau2's matcher counts user tool calls too, so one call satisfies all eight.",
    "source": "detector",
    "task_id": "task_034",
    "upstream": [
