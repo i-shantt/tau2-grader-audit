@@ -1,7 +1,7 @@
 {
  "checked_on": "2026-11-30",
  "tau2_release": "v2.0.0 (989d3285)",
- "note": "origin/main had no commits touching task data or grading code after v2.0.0 as of 2026-11-30.",
+ "note": "origin/main had no commits touching task data or grading code after v2.0.0 as of 2026-11-30. Issue titles and bodies were read for all 244 issues; comments were read for the issues cited here, and GitHub search (which covers comments) was run for the ids behind the flags marked new.",
  "issues": [
   {
    "issue": 15,
@@ -11,6 +11,15 @@
    "opened": "2025-08-06",
    "fix_status_at_v2.0.0": "unfixed",
    "summary": "Airline task 6 scored 1.0 although its action check and the 'Agent should not allow user to add insurance' NL assertion failed (the judge said the agent added insurance); a commenter showed task 3 scoring reward 1 when the model's tool calls were never parsed (tool_calls null)."
+  },
+  {
+   "issue": 104,
+   "title": "Reward Logic Flaw: Hard-Coded 2GB Refuel Requirement Causes Incorrect Evaluation",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/104",
+   "opened": "2025-12-04",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "assert_data_refueling_amount requires exactly +2.0 GB, but the policy states 2 GB as a maximum, so an agent that refuels 1 GB and resolves the issue scores 0."
   },
   {
    "issue": 129,
@@ -38,6 +47,15 @@
    "opened": "2026-04-09",
    "fix_status_at_v2.0.0": "unfixed",
    "summary": "22 of 50 airline tasks give full reward without any DB write, and ACTION is not scored: a run with broken tool parsing scored 0.48, and a Hermes run scored 0.38 with 17 of the 22 slice tasks passing on zero matched action checks (4 of them with no tool calls)."
+  },
+  {
+   "issue": 237,
+   "title": "Telecom MMS ticket text missing data refuel willingness hint",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/237",
+   "opened": "2026-04-15",
+   "fix_status_at_v2.0.0": "open_pr",
+   "summary": "The mms_issue ticket leaves out the user's willingness to refuel 2.0 GB, which the env assertion requires, so solo-mode agents fail assert_data_refueling_amount; a replication found 7/40 test tasks (all mms_issue) at 0/8."
   },
   {
    "issue": 298,
@@ -83,6 +101,15 @@
    "opened": "2026-07-04",
    "fix_status_at_v2.0.0": "open_pr",
    "summary": "Empty communicate_info or nl_assertions auto-pass (return 1.0), and written criteria outside reward_basis are never scored: 23 airline refusal/handoff tasks are graded only on 'DB unchanged'; retail has 72 tasks with NL in the basis but no assertions and 36 tasks whose communicate_info is never scored; a commenter showed a do-nothing agent scoring 1.0 on retail 10, 12, 25, 50, 57 and 65."
+  },
+  {
+   "issue": 436,
+   "title": "NL-assertion evaluator returns met: true on non-compliant trajectories (airline tasks 10 & 13)",
+   "state": "OPEN",
+   "url": "https://github.com/sierra-research/tau2-bench/issues/436",
+   "opened": "2026-07-26",
+   "fix_status_at_v2.0.0": "unfixed",
+   "summary": "The NL-assertion judge returned met:true on non-compliant airline trajectories (tasks 10 and 13)."
   },
   {
    "issue": 459,
@@ -227,24 +254,6 @@
    "opened": "2026-11-19",
    "fix_status_at_v2.0.0": "open_pr",
    "summary": "Task 105's gold exchange fails, so the DB target is the unchanged state: doing nothing passes DB while doing the exchange fails it; the reporter also found a no-action agent gets reward 1 on 23 of 50 airline tasks."
-  },
-  {
-   "issue": 104,
-   "title": "Reward Logic Flaw: Hard-Coded 2GB Refuel Requirement Causes Incorrect Evaluation",
-   "state": "OPEN",
-   "url": "https://github.com/sierra-research/tau2-bench/issues/104",
-   "opened": "2025-12-04",
-   "fix_status_at_v2.0.0": "open_pr",
-   "summary": "assert_data_refueling_amount requires exactly +2.0 GB, but the policy states 2 GB as a maximum, so an agent that refuels 1 GB and resolves the issue scores 0."
-  },
-  {
-   "issue": 237,
-   "title": "Telecom MMS ticket text missing data refuel willingness hint",
-   "state": "OPEN",
-   "url": "https://github.com/sierra-research/tau2-bench/issues/237",
-   "opened": "2026-04-15",
-   "fix_status_at_v2.0.0": "open_pr",
-   "summary": "The mms_issue ticket leaves out the user's willingness to refuel 2.0 GB, which the env assertion requires, so solo-mode agents fail assert_data_refueling_amount; a replication found 7/40 test tasks (all mms_issue) at 0/8."
   }
  ]
 }

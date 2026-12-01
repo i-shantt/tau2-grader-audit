@@ -2,7 +2,8 @@
  "detector_review": {
   "confirmed": 38,
   "dropped": 11,
-  "extra_flags_not_from_detector": 7,
+  "extra_flags_not_from_detector": 6,
+  "non_scoring_notes": 1,
   "reviewed": 49,
   "unreviewed_task_specific": 0
  },
@@ -178,9 +179,8 @@
  "flags_new_vs_upstream": {
   "not_found_upstream": [
    "airline:32:payment_unspecified",
-   "airline:44:payment_unspecified",
    "retail:16:payment_unspecified",
-   "retail:98:payment_unspecified"
+   "retail:98:payment_ambiguous_reference"
   ],
   "pattern_reported_upstream_on_other_tasks": [
    "airline:3:weak_communicate_string",
@@ -204,6 +204,7 @@
    "airline:39:cancel_reason_not_covered",
    "airline:41:ungated_nl_assertion",
    "airline:44:hand:scenario",
+   "airline:44:payment_unspecified",
    "airline:44:ungated_nl_assertion",
    "airline:46:ungated_nl_assertion",
    "airline:4:ungated_nl_assertion",
@@ -223,11 +224,19 @@
    "retail:50:noop_passes",
    "retail:57:hand:noop",
    "retail:63:payment_unspecified",
-   "retail:64:dynamic:gold_write_error",
    "retail:65:hand:noop",
    "retail:66:cancel_reason_unspecified"
   ]
  },
+ "notes": [
+  {
+   "key": "retail:64:dynamic:gold_write_error",
+   "note": "Gold 64_6 (exchange_delivered_order_items) raises on replay, but 64_7 (modify_pending_order_items) makes the same item change on the same order, so the DB target is still right. Not a grader error; 64_6 is dead weight in the reference (as #499 notes).",
+   "upstream": [
+    499
+   ]
+  }
+ ],
  "per_domain": {
   "airline": {
    "empty_gated_component": 44,
@@ -261,23 +270,23 @@
     "48",
     "49"
    ],
-   "share_certain": 0.36,
-   "share_certain_or_likely": 0.4,
+   "share_certain": 0.34,
+   "share_certain_or_likely": 0.38,
    "split_sizes": {
     "base": 50,
     "test": 20,
     "train": 30
    },
+   "substring_scorer_only": [
+    "3"
+   ],
    "tasks_by_category": {
-    "ASSERTION_NOT_CHECKABLE": [
-     "3"
-    ],
     "GOLD_CONTRADICTS_POLICY": [
-     "21",
      "39",
      "44"
     ],
     "ONE_OF_SEVERAL_VALID_END_STATES": [
+     "21",
      "29",
      "32",
      "44"
@@ -304,7 +313,6 @@
    "tasks_with_certain_flag": [
     "0",
     "2",
-    "3",
     "4",
     "5",
     "9",
@@ -341,6 +349,7 @@
    "share_certain": 0.0206,
    "share_certain_or_likely": 0.0206,
    "split_sizes": {},
+   "substring_scorer_only": [],
    "tasks_by_category": {
     "REWARD_IGNORES_REQUIREMENT": [
      "task_032",
@@ -365,6 +374,7 @@
    "share_certain": 0.0,
    "share_certain_or_likely": 0.0,
    "split_sizes": {},
+   "substring_scorer_only": [],
    "tasks_by_category": {},
    "tasks_with_certain_flag": [],
    "tasks_with_likely_flag_only": [],
@@ -413,19 +423,19 @@
     "57",
     "65"
    ],
-   "share_certain": 0.0965,
-   "share_certain_or_likely": 0.1667,
+   "share_certain": 0.0877,
+   "share_certain_or_likely": 0.1579,
    "split_sizes": {
     "base": 114,
     "test": 40,
     "train": 74
    },
+   "substring_scorer_only": [],
    "tasks_by_category": {
     "GOLD_CONTRADICTS_POLICY": [
      "98"
     ],
     "GOLD_NOT_EXECUTABLE": [
-     "64",
      "105"
     ],
     "ONE_OF_SEVERAL_VALID_END_STATES": [
@@ -459,7 +469,6 @@
     "50",
     "57",
     "61",
-    "64",
     "105"
    ],
    "tasks_with_likely_flag_only": [
@@ -491,6 +500,7 @@
     "test": 40,
     "train": 74
    },
+   "substring_scorer_only": [],
    "tasks_by_category": {},
    "tasks_with_certain_flag": [],
    "tasks_with_likely_flag_only": [],

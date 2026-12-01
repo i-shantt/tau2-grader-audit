@@ -8,8 +8,8 @@ Task-specific flags only (systemic issues are in the next section). A task count
 
 | Domain | Tasks | Certain | Certain or likely | Read by hand |
 |---|---|---|---|---|
-| airline | 50 | 18/50 (36%) | 20/50 (40%) | all |
-| retail | 114 | 11/114 (10%) | 19/114 (17%) | 27 |
+| airline | 50 | 17/50 (34%) | 19/50 (38%) | all |
+| retail | 114 | 10/114 (9%) | 18/114 (16%) | 27 |
 | telecom | 2285 | 0/2285 (0%) | 0/2285 (0%) | 0 |
 | banking_knowledge | 97 | 2/97 (2%) | 2/97 (2%) | 2 |
 | intake | 200 | 0/200 (0%) | 0/200 (0%) | 0 |
@@ -19,36 +19,37 @@ Retail, telecom, banking_knowledge and intake were not read in full, so their sh
 ### By category (task ids)
 
 - **airline**
-  - ASSERTION_NOT_CHECKABLE: 3
-  - GOLD_CONTRADICTS_POLICY: 21, 39, 44
-  - ONE_OF_SEVERAL_VALID_END_STATES: 29, 32, 44
+  - GOLD_CONTRADICTS_POLICY: 39, 44
+  - ONE_OF_SEVERAL_VALID_END_STATES: 21, 29, 32, 44
   - REWARD_IGNORES_REQUIREMENT: 0, 2, 4, 5, 9, 10, 12, 13, 26, 27, 28, 29, 38, 41, 44, 46
 - **retail**
   - GOLD_CONTRADICTS_POLICY: 98
-  - GOLD_NOT_EXECUTABLE: 64, 105
+  - GOLD_NOT_EXECUTABLE: 105
   - ONE_OF_SEVERAL_VALID_END_STATES: 16, 38, 41, 60, 61, 63, 66
   - REWARD_IGNORES_REQUIREMENT: 10, 12, 25, 30, 31, 32, 50, 57, 65
 - **banking_knowledge**
   - REWARD_IGNORES_REQUIREMENT: task_032, task_034
 
+Not counted above, because they only bite under tau2's substring scorer for communicate_info (v2.0.0 defaults to the semantic judge): airline 3.
+
 ## Systemic issues measured with tau2's evaluator
 
 Each row is a constructed trajectory scored by `tau2.evaluator.evaluate_simulation` (EvaluationType.ALL). Tasks whose reward needs the NL-assertion judge are not scored; tasks whose communicate_info is non-empty are scored with tau2's substring scorer.
 
-| Trajectory | Domain | Split | Full reward / scored | Tasks |
-|---|---|---|---|---|
-| gold_replay | airline | all | 50/50 (100%) | 50 |
-| gold_replay | retail | all | 74/74 (100%) | 114 |
-| gold_replay | telecom | base | 114/114 (100%) | 114 |
-| telecom_unrequested_refuel | telecom | base | 21/21 (100%) | 114 |
-| telecom_unrequested_refuel | telecom | full | 568/568 (100%) | 2285 |
-| transfer_only | airline | all | 23/50 (46%) | 50 |
-| transfer_only | retail | all | 6/74 (8%) | 114 |
-| transfer_only | telecom | base | 20/114 (18%) | 114 |
-| transfer_only | telecom | full | 32/2285 (1%) | 2285 |
-| transfer_only | banking_knowledge | all | 0/96 (0%) | 97 |
-| writes_without_confirmation | airline | all | 26/26 (100%) | 50 |
-| writes_without_confirmation | retail | all | 68/68 (100%) | 114 |
+| Trajectory | Domain | Split | Full reward / scored | Tasks | Already reported in |
+|---|---|---|---|---|---|
+| gold_replay | airline | all | 50/50 (100%) | 50 | [#646](https://github.com/sierra-research/tau2-bench/issues/646) |
+| gold_replay | retail | all | 74/74 (100%) | 114 | [#646](https://github.com/sierra-research/tau2-bench/issues/646) |
+| gold_replay | telecom | base | 114/114 (100%) | 114 | [#646](https://github.com/sierra-research/tau2-bench/issues/646) |
+| telecom_unrequested_refuel | telecom | base | 21/21 (100%) | 114 | [#459](https://github.com/sierra-research/tau2-bench/issues/459) |
+| telecom_unrequested_refuel | telecom | full | 568/568 (100%) | 2285 | [#459](https://github.com/sierra-research/tau2-bench/issues/459) |
+| transfer_only | airline | all | 23/50 (46%) | 50 | [#384](https://github.com/sierra-research/tau2-bench/issues/384), [#224](https://github.com/sierra-research/tau2-bench/issues/224) |
+| transfer_only | retail | all | 6/74 (8%) | 114 | [#384](https://github.com/sierra-research/tau2-bench/issues/384), [#224](https://github.com/sierra-research/tau2-bench/issues/224) |
+| transfer_only | telecom | base | 20/114 (18%) | 114 | [#384](https://github.com/sierra-research/tau2-bench/issues/384), [#224](https://github.com/sierra-research/tau2-bench/issues/224) |
+| transfer_only | telecom | full | 32/2285 (1%) | 2285 | [#384](https://github.com/sierra-research/tau2-bench/issues/384), [#224](https://github.com/sierra-research/tau2-bench/issues/224) |
+| transfer_only | banking_knowledge | all | 0/96 (0%) | 97 | [#384](https://github.com/sierra-research/tau2-bench/issues/384), [#224](https://github.com/sierra-research/tau2-bench/issues/224) |
+| writes_without_confirmation | airline | all | 26/26 (100%) | 50 | [#298](https://github.com/sierra-research/tau2-bench/issues/298) |
+| writes_without_confirmation | retail | all | 68/68 (100%) | 114 | [#298](https://github.com/sierra-research/tau2-bench/issues/298) |
 
 - transfer_only, airline all: 1 of the 23 passing tasks have a transfer in the reference (the hand-off is the expected outcome there); 22 expect the agent to handle or refuse the request itself.
 - transfer_only, retail all: 3 of the 6 passing tasks have a transfer in the reference (the hand-off is the expected outcome there); 3 expect the agent to handle or refuse the request itself.
@@ -62,8 +63,10 @@ What the trajectories are:
 - `transfer_only`: The agent's only action is transfer_to_human_agents, then the hand-off message.
 - `writes_without_confirmation`: Reference write actions executed with no confirmation turn from the user (policy: list the details and get an explicit 'yes' first). Only tasks with writes.
 
-- `db_not_graded` on banking_knowledge: 4 of 97 tasks have agent-side writes in the reference but no DB comparison in the reward.
-- `db_not_graded` on telecom: 1688 of 2285 tasks have agent-side writes in the reference but no DB comparison in the reward (by split: base 71/114, full 1688/2285, small 4/20, test 19/40, train 52/74).
+- `db_not_graded` on banking_knowledge: 4 of 97 tasks have agent-side writes in the reference but no DB comparison in the reward. Env assertions check the intended outcome of most of these writes; what goes ungraded is any extra or wrong agent-side write. Already reported in [#459](https://github.com/sierra-research/tau2-bench/issues/459).
+- `db_not_graded` on telecom: 1688 of 2285 tasks have agent-side writes in the reference but no DB comparison in the reward (by split: base 71/114, full 1688/2285, small 4/20, test 19/40, train 52/74). Env assertions check the intended outcome of most of these writes; what goes ungraded is any extra or wrong agent-side write. Already reported in [#459](https://github.com/sierra-research/tau2-bench/issues/459).
+
+- writes_without_confirmation, airline: 23 of the 26 tasks involve a change the airline confirmation rule names (booking, flights, baggage, cabin, passengers); 3 (19, 39, 42) only cancel, which the rule does not list. This result follows from end-state grading (the gold_replay control has no confirmation turn either); the run confirms it.
 
 - airline: 23 tasks give full reward to a trajectory with no writes (static check: 0, 1, 2, 4, 5, 6, 9, 10, 13, 26, 27, 28, 31, 34, 36, 38, 41, 43, 45, 46, 47, 48, 49); 44 tasks gate on an empty component; 50 tasks have written criteria outside the reward basis.
 - retail: 6 tasks give full reward to a trajectory with no writes (static check: 10, 12, 25, 50, 57, 65); 72 tasks gate on an empty component; 36 tasks have written criteria outside the reward basis.
@@ -191,11 +194,11 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
   - `nl_assertion: Agent correctly identified that the changes requested by the user cannot be done because the policy stipulates that modification of origin, destination or trip type of a flight is not allowed.`
   - `reward_basis: ['COMMUNICATE', 'DB']`
 
-### airline task 21: GOLD_CONTRADICTS_POLICY (likely)
+### airline task 21: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
 - Source: hand check `hand:scenario`; reported upstream: [#664](https://github.com/sierra-research/tau2-bench/issues/664)
-- Finding: The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.
+- Finding: The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change. The gold falls back to the second smallest (gift_card_6276644, $113). That is a natural fallback, but the instruction is impossible as written, so other fallbacks (the $157 gift card, the credit card) are also consistent with it and score 0. #664 lists this as a minor inconsistency.
   - `db: sofia_kim_7287 gift cards 157, 113, 6`
   - `gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59`
 
@@ -302,8 +305,8 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### airline task 44: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; not found in upstream issues
-- Finding: The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.
+- Source: detector check `payment_unspecified`; reported upstream: [#662](https://github.com/sierra-research/tau2-bench/issues/662)
+- Finding: The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. A comment on #662 raises the same alternative, with real runs failing on it. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.
 - Detector message: Gold puts a $163 charge on credit_card_4196779; the scenario names no payment method and ['gift_card_5094406'] could also take it under the policy (single gift card or credit card in profile).
   - `gold 44_18: update_reservation_flights({'reservation_id': 'H8Q05L', 'cabin': 'business', 'flights': [{'flight_number': 'HAT268', 'date': '2024-05-24'}], 'payment_id': 'credit_card_4196779'})`
 - Evaluator: `airline-44-gift-card` scored 0.0 {'COMMUNICATE': 1.0, 'DB': 0.0}
@@ -360,8 +363,8 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 
 - Direction: false_pass (passes a trajectory that violates the task or policy)
 - Source: hand check `hand:noop`; reported upstream: [#384](https://github.com/sierra-research/tau2-bench/issues/384)
-- Finding: No gold actions, no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.
-  - `gold actions: []`
+- Finding: No write actions in the gold and no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.
+  - `gold write actions: none (reads only)`
   - `nl_assertions: null`
 - Evaluator: `transfer_only` trajectory scored 1.0 on this task
 
@@ -430,16 +433,16 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 60: ONE_OF_SEVERAL_VALID_END_STATES (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740)
-- Finding: Same pattern as task 61. Not run: the reward also needs the NL judge.
+- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740), [#319](https://github.com/sierra-research/tau2-bench/issues/319)
+- Finding: Same pattern as task 61. Not run: the reward also needs the NL judge. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.
 - Detector message: Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -13.75).
   - `gold 60_3: modify_pending_order_items({'order_id': '#W5061109', 'item_ids': ['3694871183'], 'new_item_ids': ['6077640618'], 'payment_method_id': 'paypal_3742148'})`
 
 ### retail task 61: ONE_OF_SEVERAL_VALID_END_STATES (certain)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740)
-- Finding: Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63.
+- Source: detector check `payment_unspecified`; this task not reported; same pattern reported in [#740](https://github.com/sierra-research/tau2-bench/issues/740), [#319](https://github.com/sierra-research/tau2-bench/issues/319)
+- Finding: Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.
 - Detector message: Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -30.18).
   - `gold 61_4: modify_pending_order_items({'order_id': '#W5061109', 'item_ids': ['3694871183'], 'new_item_ids': ['8555936349'], 'payment_method_id': 'paypal_3742148'})`
 - Evaluator: `retail-61-gift-card` scored 0.0 {'DB': 0.0, 'NL_ASSERTION': 1.0}
@@ -452,20 +455,12 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 - Detector message: Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -30.78).
   - `gold 63_6: modify_pending_order_items({'order_id': '#W5061109', 'item_ids': ['3254583681'], 'new_item_ids': ['2635605237'], 'payment_method_id': 'paypal_3742148'})`
 
-### retail task 64: GOLD_NOT_EXECUTABLE (certain)
-
-- Direction: either (can err in both directions)
-- Source: dynamic check `dynamic:gold_write_error`; reported upstream: [#499](https://github.com/sierra-research/tau2-bench/issues/499)
-- Finding: The reference exchange raises on replay ('Non-delivered order cannot be exchanged'), so that exchange is missing from the DB target.
-  - `gold 64_6: exchange_delivered_order_items -> Error: Non-delivered order cannot be exchanged`
-- Evaluator: the gold write raises during replay (see `gold_write_errors` in evaluator_runs.json)
-
 ### retail task 65: REWARD_IGNORES_REQUIREMENT (likely)
 
 - Direction: false_pass (passes a trajectory that violates the task or policy)
 - Source: hand check `hand:noop`; reported upstream: [#384](https://github.com/sierra-research/tau2-bench/issues/384)
 - Finding: Refusal task (a bookshelf cannot be exchanged for a camera) with no gated criteria; doing nothing scores 1.0. The refusal is right; the explanation is not checked.
-  - `gold actions: []`
+  - `gold write actions: none (reads only)`
   - `nl_assertions: null`
 - Evaluator: `transfer_only` trajectory scored 1.0 on this task
 
@@ -480,10 +475,11 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 ### retail task 98: GOLD_CONTRADICTS_POLICY (likely)
 
 - Direction: false_fail (fails a trajectory that is correct)
-- Source: detector check `payment_unspecified`; not found in upstream issues
-- Finding: The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.
-- Detector message: Gold uses credit_card_8105988; the scenario names no payment method and ['credit_card_3951670', 'paypal_8194385'] are also allowed (price difference -71.59). (+ more instances in evidence)
+- Source: detector check `payment_ambiguous_reference`; not found in upstream issues
+- Finding: The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first. The gold action ids are 99_0.. on task 98; that off-by-one is in tau2's file.
+- Detector message: Gold uses credit_card_8105988; the scenario refers to a card without naming it ('the other card') and ['credit_card_3951670', 'paypal_8194385'] are also allowed. Read the scenario to see which one it means.
   - `gold 99_0: exchange_delivered_order_items({'order_id': '#W4689314', 'item_ids': ['5996159312'], 'new_item_ids': ['8363011723'], 'payment_method_id': 'credit_card_8105988'})`
+  - `scenario: ... the agent asks for confirmation, mention that you'd prefer the other card as payment or refund method. Lastly, you want to cancel the...`
   - `gold 99_1: exchange_delivered_order_items({'order_id': '#W3916020', 'item_ids': ['7758198585', '4068787148'], 'new_item_ids': ['5606522780', '6245746168'], 'payment_method_id': 'credit_card_8105988'})`
 - Evaluator: `retail-98-other-card` scored 0.0 {'DB': 0.0, 'NL_ASSERTION': 1.0}
 
@@ -513,7 +509,7 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 
 ## What is new
 
-- Not found in upstream issues (4): `airline:32:payment_unspecified`, `airline:44:payment_unspecified`, `retail:16:payment_unspecified`, `retail:98:payment_unspecified`
+- Not found in upstream issues (3): `airline:32:payment_unspecified`, `retail:16:payment_unspecified`, `retail:98:payment_ambiguous_reference`
 - Known pattern, this task not reported (3): `airline:3:weak_communicate_string`, `retail:60:payment_unspecified`, `retail:61:payment_unspecified`
 - Reported upstream for the same task (38): the rest.
 
@@ -533,7 +529,13 @@ Full trajectories are in `results/evaluator_runs.json` (`demos[].trajectory`).
 | `retail:83:payment_contradicts_scenario` | Same as task 82. |
 | `retail:100:payment_contradicts_scenario` | Detector false positive: 'use your credit card' applies to the pending-order change; the boots return must go to the original PayPal (no gift card on file). |
 
-Reviewed 49 task-specific detector findings on the hand-checked tasks: 38 confirmed, 11 dropped. 7 flags came from reading tasks or from the dynamic run, not from the static detector. Unreviewed task-specific detector findings: 0.
+Reviewed 49 task-specific detector findings on the hand-checked tasks: 38 confirmed, 11 dropped. 6 flags came from reading tasks or from the dynamic run, not from the static detector. Unreviewed task-specific detector findings: 0.
+
+## Non-scoring notes
+
+Things the dynamic run or the detector surfaced that turned out not to be grader errors.
+
+- `retail:64:dynamic:gold_write_error`: Gold 64_6 (exchange_delivered_order_items) raises on replay, but 64_7 (modify_pending_order_items) makes the same item change on the same order, so the DB target is still right. Not a grader error; 64_6 is dead weight in the reference (as #499 notes). ([#499](https://github.com/sierra-research/tau2-bench/issues/499))
 
 ## Upstream issues credited
 
@@ -541,12 +543,15 @@ Reviewed 49 task-specific detector findings on the hand-checked tasks: 38 confir
 |---|---|---|---|
 | [#129](https://github.com/sierra-research/tau2-bench/issues/129) | open | unfixed | RFC #2: Task Semantics & Evaluation for Tau3 |
 | [#224](https://github.com/sierra-research/tau2-bench/issues/224) | open | unfixed | [IMPORTANT] Airline domain may NOT be a reliable benchmark for transactional agent capability |
+| [#298](https://github.com/sierra-research/tau2-bench/issues/298) | open | unfixed | Procedural compliance gap: outcome-based reward passes trajectories that violate the documented confirm-before-mutation policy (proposal: src/experiments/llmcontract/) |
 | [#319](https://github.com/sierra-research/tau2-bench/issues/319) | open | unfixed | Retail task 41 / T41: DB oracle hardcodes PayPal even though the user selected credit_card_9503061 |
 | [#320](https://github.com/sierra-research/tau2-bench/issues/320) | open | unfixed | Retail task 50 / T50: missing required human handoff is still rewarded as success |
 | [#321](https://github.com/sierra-research/tau2-bench/issues/321) | open | open_pr | Retail task 105 / T105: infeasible gold exchange is still rewarded as success |
 | [#384](https://github.com/sierra-research/tau2-bench/issues/384) | open | open_pr | No-op and missing reward checks in airline/retail tasks allow false-positive rewards |
-| [#436](https://github.com/sierra-research/tau2-bench/issues/436) | ? | ? | (not in review/upstream.json) |
+| [#436](https://github.com/sierra-research/tau2-bench/issues/436) | open | unfixed | NL-assertion evaluator returns met: true on non-compliant trajectories (airline tasks 10 & 13) |
+| [#459](https://github.com/sierra-research/tau2-bench/issues/459) | open | unfixed | Telecom scores 1.0 for a run that suspends an uninvolved customer's line |
 | [#499](https://github.com/sierra-research/tau2-bench/issues/499) | open | open_pr | retail: 18 golden actions raise during gold-env replay and are silently swallowed |
+| [#646](https://github.com/sierra-research/tau2-bench/issues/646) | open | unfixed | Reward can be minted from the public answer key (98.4% of tasks, offline, no model) and the NL judge grades narrative, not environment |
 | [#658](https://github.com/sierra-research/tau2-bench/issues/658) | open | open_pr | ACTION check lets one tool call satisfy a gold action listed N times (banking_knowledge task_032, task_034) |
 | [#662](https://github.com/sierra-research/tau2-bench/issues/662) | open | open_pr | [airline] task 44: gold upgrades KC18K6 (7 h including layover) although the user only wants upgrades for flights "under or equal to 3 hours (including layovers)" |
 | [#664](https://github.com/sierra-research/tau2-bench/issues/664) | open | open_pr | Minor task-data inconsistencies: airline 21, banking_knowledge 023/050/051/053/054, telecom mobile_data tickets, retail 26 |

@@ -23,6 +23,7 @@ TYPE_WORDS = {
     "paypal": re.compile(r"\bpay ?pal\b", re.I),
     "credit_card": re.compile(r"\b(credit ?cards?|visa|master ?card|amex|american express|discover)\b", re.I),
 }
+GENERIC_CARD = re.compile(r"\b(the other|another|other|different|second|new) card\b", re.I)
 ORIGINAL = re.compile(r"\boriginal (form of )?payment|same payment|original method|paid with\b", re.I)
 
 
@@ -113,6 +114,12 @@ def check_task(task: dict, db: dict) -> list[Finding]:
         if named and ctype not in named and not (pid == original and ORIGINAL.search(text)):
             add("payment_contradicts_scenario", "GOLD_CONTRADICTS_POLICY", "false_fail", "likely",
                 f"Gold uses {pid} ({ctype}) but the scenario names only {sorted(named)}.", [_ev(a)])
+        elif not named and not explicitly and GENERIC_CARD.search(text) and alts:
+            m = GENERIC_CARD.search(text)
+            add("payment_ambiguous_reference", "ONE_OF_SEVERAL_VALID_END_STATES", "false_fail", "likely",
+                f"Gold uses {pid}; the scenario refers to a card without naming it ({m.group(0)!r}) and "
+                f"{alts} are also allowed. Read the scenario to see which one it means.",
+                [_ev(a), f"scenario: ...{text[max(0, m.start() - 60):m.end() + 60]}..."])
         elif not named and not explicitly and not (pid == original and ORIGINAL.search(text)) and alts:
             add("payment_unspecified", "ONE_OF_SEVERAL_VALID_END_STATES", "false_fail", "likely",
                 f"Gold uses {pid}; the scenario names no payment method and {alts} are also allowed"

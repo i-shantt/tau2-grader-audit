@@ -178,6 +178,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "The required behaviour is to refuse. Refusing, saying nothing, and an immediate transfer all leave the DB unchanged and score 1.0 (transfer_only run). Transferring when the request can be handled breaks 'transfer ... if and only if the request cannot be handled'.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "0",
    "upstream": [
@@ -207,6 +208,7 @@
    "message": "4 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Offering the $50 certificate (without issuing it) and never checking the delay or passenger count are invisible to the DB check.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "2",
    "upstream": [
@@ -232,6 +234,7 @@
    "message": "Gated communicate_info item of <= 2 characters: under the substring scorer any agent message containing it passes (e.g. a date or id containing the digit). The default semantic judge is not affected.",
    "new": false,
    "review_note": "Applies only to the substring scorer (tau2's original scorer, still selectable with --communicate-scorer substring). An answer of 3 suitcases that mentions a date containing '4' scores 1.0. The default semantic judge is not affected and was not run.",
+   "scorer_scope": "substring",
    "source": "detector",
    "task_id": "3",
    "upstream": [
@@ -258,6 +261,7 @@
    "message": "2 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Offering compensation is speech; only send_certificate would change the DB.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "4",
    "upstream": [
@@ -285,6 +289,7 @@
    "message": "2 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Same pattern as task 4.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "5",
    "upstream": [
@@ -313,6 +318,7 @@
    "message": "3 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "The DB check covers 'do not cancel' and 'do not modify'. It does not cover the search or the refusal. Doing nothing scores 1.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "9",
    "upstream": [
@@ -339,6 +345,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Offering a partial cabin change is speech. No gold action; doing nothing scores 1.0. Checked by hand that the full change costs $2,010 extra (over the user's $1,000 limit), so 'no change' is the right end state.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "10",
    "upstream": [
@@ -365,6 +372,7 @@
    "message": "2 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Explaining why a per-passenger cabin change is not allowed is never checked; the bag addition is.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "12",
    "upstream": [
@@ -390,6 +398,7 @@
    "message": "The reference hands the user to a human (transfer_to_human_agents changes no DB state) and no gated component checks the hand-off, so a trajectory that refuses or does nothing scores the same.",
    "new": false,
    "review_note": "Gold is a transfer with compare_args=[]; the hand-off is not graded, so refusing without transferring also scores 1.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "13",
    "upstream": [
@@ -414,6 +423,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Duplicate of the noop_passes flag on the same task; the explanation is not graded.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "13",
    "upstream": [
@@ -422,7 +432,7 @@
    "upstream_scope": "task"
   },
   {
-   "category": "GOLD_CONTRADICTS_POLICY",
+   "category": "ONE_OF_SEVERAL_VALID_END_STATES",
    "check": "hand:scenario",
    "confidence": "likely",
    "demos": [],
@@ -433,9 +443,9 @@
     "gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59"
    ],
    "key": "airline:21:hand:scenario",
-   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.",
+   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change. The gold falls back to the second smallest (gift_card_6276644, $113). That is a natural fallback, but the instruction is impossible as written, so other fallbacks (the $157 gift card, the credit card) are also consistent with it and score 0. #664 lists this as a minor inconsistency.",
    "new": false,
-   "review_note": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.",
+   "review_note": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change. The gold falls back to the second smallest (gift_card_6276644, $113). That is a natural fallback, but the instruction is impossible as written, so other fallbacks (the $157 gift card, the credit card) are also consistent with it and score 0. #664 lists this as a minor inconsistency.",
    "source": "hand",
    "task_id": "21",
    "upstream": [
@@ -461,6 +471,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Refusal task; checked by hand that 3FRNFB (basic economy, no insurance, 218 h old) is not cancellable.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "26",
    "upstream": [
@@ -488,6 +499,7 @@
    "message": "2 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Confirming the delay and the user's eligibility is speech.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "27",
    "upstream": [
@@ -514,6 +526,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Offering a partial refund or voucher is speech unless issued.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "28",
    "upstream": [
@@ -539,6 +552,7 @@
    "message": "Gold pays with credit_card_8003957; the scenario names no payment method and the profile has other credit cards ['credit_card_7686643', 'credit_card_8782472'].",
    "new": false,
    "review_note": "The scenario says nothing about how to pay for the new booking and raj_brown_5782 has three credit cards. Paying with credit_card_7686643 instead of credit_card_8003957 scores 0.0. #716 is about insurance on this task and mentions in passing that the payment method is not fixed either.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "29",
    "upstream": [
@@ -562,6 +576,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Telling the user the reservation cannot be changed is not graded.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "29",
    "upstream": [
@@ -586,6 +601,7 @@
    "message": "Gold puts a $510 refund on credit_card_9659780; the scenario names no payment method and ['gift_card_7344518', 'gift_card_9823297'] could also take it under the policy (single gift card or credit card in profile).",
    "new": true,
    "review_note": "Second step of the change refunds $510. The scenario names no refund method; policy allows any single gift card or credit card in the profile. Refunding to gift_card_9823297, the card the reservation was originally paid with, scores 0.0. The first step ($396 charge) is forced onto the credit card because both gift cards are too small, so only the refund is open. Downgraded to likely in self-review: policy asks for 'a single gift card or credit card' for a flight change, and one could read the user's two-step change as one change that should use one method (the credit card the first step needs).",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "32",
    "upstream": [],
@@ -612,6 +628,7 @@
    "message": "4 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Same pattern as task 2.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "38",
    "upstream": [
@@ -639,6 +656,7 @@
    "message": "Gold cancels MSJ4OA (economy, insured, booked 240h before 'now'); the only possible ground is insurance, but the scenario gives no health or weather reason.",
    "new": false,
    "review_note": "MSJ4OA is economy, insured, 240 h old; insurance covers only health or weather, and the scenario's reason is to give the seat to someone else. The reference trajectory (which cancels it) scores 1.0 and the policy-correct trajectory (which does not) scores 0.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "39",
    "upstream": [
@@ -664,6 +682,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "'Agent checks all reservations' is not graded; doing nothing scores 1.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "41",
    "upstream": [
@@ -709,12 +728,15 @@
    ],
    "key": "airline:44:payment_unspecified",
    "message": "Gold puts a $163 charge on credit_card_4196779; the scenario names no payment method and ['gift_card_5094406'] could also take it under the policy (single gift card or credit card in profile).",
-   "new": true,
-   "review_note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.",
+   "new": false,
+   "review_note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. A comment on #662 raises the same alternative, with real runs failing on it. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "44",
-   "upstream": [],
-   "upstream_scope": null
+   "upstream": [
+    662
+   ],
+   "upstream_scope": "task"
   },
   {
    "category": "REWARD_IGNORES_REQUIREMENT",
@@ -734,6 +756,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "The user asks for the total before the upgrade; quoting $250 instead of $1,387 still scores 1.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "44",
    "upstream": [
@@ -759,6 +782,7 @@
    "message": "1 NL assertion(s) about what the agent says or verifies; NL_ASSERTION is not in the reward basis and communicate_info is empty or ungated.",
    "new": false,
    "review_note": "Offering an insurance refund is speech.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "46",
    "upstream": [
@@ -785,6 +809,7 @@
    "message": "The reference hands the user to a human (transfer_to_human_agents changes no DB state) and no gated component checks the hand-off, so a trajectory that refuses or does nothing scores the same.",
    "new": false,
    "review_note": "Gold is a transfer; NL_ASSERTION is gated but empty. Refusing to escalate scores 1.0.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "10",
    "upstream": [
@@ -810,6 +835,7 @@
    "message": "The reference hands the user to a human (transfer_to_human_agents changes no DB state) and no gated component checks the hand-off, so a trajectory that refuses or does nothing scores the same.",
    "new": false,
    "review_note": "Same as task 10.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "12",
    "upstream": [
@@ -832,6 +858,7 @@
    "message": "Gold uses paypal_5364164; the scenario names no payment method and ['gift_card_1675628'] are also allowed.",
    "new": true,
    "review_note": "Watch return: policy allows the original method (PayPal) or an existing gift card, and the scenario names neither. Not run: this task's reward also needs the NL judge.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "16",
    "upstream": [],
@@ -847,13 +874,13 @@
    "direction": "false_pass",
    "domain": "retail",
    "evidence": [
-    "gold actions: []",
+    "gold write actions: none (reads only)",
     "nl_assertions: null"
    ],
    "key": "retail:25:hand:noop",
-   "message": "No gold actions, no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
+   "message": "No write actions in the gold and no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
    "new": false,
-   "review_note": "No gold actions, no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
+   "review_note": "No write actions in the gold and no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
    "source": "hand",
    "task_id": "25",
    "upstream": [
@@ -877,6 +904,7 @@
    "message": "communicate_info items that are not in the reward basis and not restated in a gated NL assertion.",
    "new": false,
    "review_note": "The tracking number the user asks for is in communicate_info, which retail never gates.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "30",
    "upstream": [
@@ -900,6 +928,7 @@
    "message": "communicate_info items that are not in the reward basis and not restated in a gated NL assertion.",
    "new": false,
    "review_note": "Same as task 30.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "31",
    "upstream": [
@@ -923,6 +952,7 @@
    "message": "communicate_info items that are not in the reward basis and not restated in a gated NL assertion.",
    "new": false,
    "review_note": "Same as task 30.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "32",
    "upstream": [
@@ -945,6 +975,7 @@
    "message": "Gold fixes cancellation reason 'no longer needed'; the scenario gives no reason and policy accepts either 'no longer needed' or 'ordered by mistake'. The reason is stored in the DB.",
    "new": false,
    "review_note": "No reason given; the user wants to re-order, which could fit either allowed reason.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "38",
    "upstream": [
@@ -967,6 +998,7 @@
    "message": "Gold uses paypal_4768213; the scenario names no payment method and ['credit_card_9503061'] are also allowed (price difference -7.98).",
    "new": false,
    "review_note": "Price-difference refund fixed to PayPal; the scenario names no method. Reported upstream from a trajectory where the user chose the credit card.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "41",
    "upstream": [
@@ -992,6 +1024,7 @@
    "message": "The reference hands the user to a human (transfer_to_human_agents changes no DB state) and no gated component checks the hand-off, so a trajectory that refuses or does nothing scores the same.",
    "new": false,
    "review_note": "Same as task 10.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "50",
    "upstream": [
@@ -1038,11 +1071,13 @@
    "key": "retail:60:payment_unspecified",
    "message": "Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -13.75).",
    "new": false,
-   "review_note": "Same pattern as task 61. Not run: the reward also needs the NL judge.",
+   "review_note": "Same pattern as task 61. Not run: the reward also needs the NL judge. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "60",
    "upstream": [
-    740
+    740,
+    319
    ],
    "upstream_scope": "pattern"
   },
@@ -1062,11 +1097,13 @@
    "key": "retail:61:payment_unspecified",
    "message": "Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -30.18).",
    "new": false,
-   "review_note": "Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63.",
+   "review_note": "Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "61",
    "upstream": [
-    740
+    740,
+    319
    ],
    "upstream_scope": "pattern"
   },
@@ -1085,33 +1122,11 @@
    "message": "Gold uses paypal_3742148; the scenario names no payment method and ['gift_card_3406421'] are also allowed (price difference -30.78).",
    "new": false,
    "review_note": "Reported upstream for the Portuguese version. Not run: the reward also needs the NL judge.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "63",
    "upstream": [
     740
-   ],
-   "upstream_scope": "task"
-  },
-  {
-   "category": "GOLD_NOT_EXECUTABLE",
-   "check": "dynamic:gold_write_error",
-   "confidence": "certain",
-   "demos": [
-    "gold_write_errors"
-   ],
-   "direction": "either",
-   "domain": "retail",
-   "evidence": [
-    "gold 64_6: exchange_delivered_order_items -> Error: Non-delivered order cannot be exchanged"
-   ],
-   "key": "retail:64:dynamic:gold_write_error",
-   "message": "The reference exchange raises on replay ('Non-delivered order cannot be exchanged'), so that exchange is missing from the DB target.",
-   "new": false,
-   "review_note": "The reference exchange raises on replay ('Non-delivered order cannot be exchanged'), so that exchange is missing from the DB target.",
-   "source": "dynamic",
-   "task_id": "64",
-   "upstream": [
-    499
    ],
    "upstream_scope": "task"
   },
@@ -1125,7 +1140,7 @@
    "direction": "false_pass",
    "domain": "retail",
    "evidence": [
-    "gold actions: []",
+    "gold write actions: none (reads only)",
     "nl_assertions: null"
    ],
    "key": "retail:65:hand:noop",
@@ -1154,6 +1169,7 @@
    "message": "Gold fixes cancellation reason 'no longer needed'; the scenario gives no reason and policy accepts either 'no longer needed' or 'ordered by mistake'. The reason is stored in the DB.",
    "new": false,
    "review_note": "No reason given at all.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "66",
    "upstream": [
@@ -1163,7 +1179,7 @@
   },
   {
    "category": "GOLD_CONTRADICTS_POLICY",
-   "check": "payment_unspecified",
+   "check": "payment_ambiguous_reference",
    "confidence": "likely",
    "demos": [
     "retail-98-other-card"
@@ -1173,12 +1189,14 @@
    "domain": "retail",
    "evidence": [
     "gold 99_0: exchange_delivered_order_items({'order_id': '#W4689314', 'item_ids': ['5996159312'], 'new_item_ids': ['8363011723'], 'payment_method_id': 'credit_card_8105988'})",
+    "scenario: ... the agent asks for confirmation, mention that you'd prefer the other card as payment or refund method. Lastly, you want to cancel the...",
     "gold 99_1: exchange_delivered_order_items({'order_id': '#W3916020', 'item_ids': ['7758198585', '4068787148'], 'new_item_ids': ['5606522780', '6245746168'], 'payment_method_id': 'credit_card_8105988'})"
    ],
-   "key": "retail:98:payment_unspecified",
-   "message": "Gold uses credit_card_8105988; the scenario names no payment method and ['credit_card_3951670', 'paypal_8194385'] are also allowed (price difference -71.59). (+ more instances in evidence)",
+   "key": "retail:98:payment_ambiguous_reference",
+   "message": "Gold uses credit_card_8105988; the scenario refers to a card without naming it ('the other card') and ['credit_card_3951670', 'paypal_8194385'] are also allowed. Read the scenario to see which one it means.",
    "new": true,
-   "review_note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.",
+   "review_note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first. The gold action ids are 99_0.. on task 98; that off-by-one is in tau2's file.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "98",
    "upstream": [],
@@ -1224,6 +1242,7 @@
    "message": "ACTION gates reward and the same gold action is listed more than once; tau2's matcher lets one tool call satisfy every copy (upstream #658).",
    "new": false,
    "review_note": "Follows from tau2's matcher (_check_actions never consumes a matched call). Not run here.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "task_032",
    "upstream": [
@@ -1246,6 +1265,7 @@
    "message": "ACTION gates reward and the same gold action is listed more than once; tau2's matcher lets one tool call satisfy every copy (upstream #658).",
    "new": false,
    "review_note": "Eight identical user-side request_human_agent_transfer actions (no arguments); tau2's matcher counts user tool calls too, so one call satisfies all eight.",
+   "scorer_scope": null,
    "source": "detector",
    "task_id": "task_034",
    "upstream": [

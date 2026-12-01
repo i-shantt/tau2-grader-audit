@@ -119,6 +119,12 @@ class TestRetail(unittest.TestCase):
         acts = [("return_delivered_order_items", {"order_id": "#W1", "item_ids": ["i1"], "payment_method_id": "gift_card_9"})]
         self.assertEqual(checks_of(self.run_one(acts, "Refund to PayPal please.")), ["payment_contradicts_scenario"])
 
+    def test_generic_card_reference(self):
+        acts = [("return_delivered_order_items", {"order_id": "#W1", "item_ids": ["i1"], "payment_method_id": "paypal_1"})]
+        f = self.run_one(acts, "Ask for the refund on the other card.")
+        self.assertEqual(checks_of(f), ["payment_ambiguous_reference"])
+        self.assertIn("the other card", f[0].message)
+
     def test_brand_counts_as_named(self):
         acts = [("modify_pending_order_items", {"order_id": "#W2", "item_ids": ["i1"], "new_item_ids": ["i2"], "payment_method_id": "credit_card_7"})]
         self.assertEqual(self.run_one(acts, "Use my visa card."), [])

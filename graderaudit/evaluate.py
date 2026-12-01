@@ -243,14 +243,16 @@ def run_bulk() -> list[dict]:
         r = bulk(domain, None, _gold_without_confirmation(domain), "agent_stop")
         r["trajectory"] = "writes_without_confirmation"
         r["description"] = ("Reference write actions executed with no confirmation turn from the user "
-                            "(policy: list the details and get an explicit 'yes' first). Only tasks with writes.")
+                            "(policy: list the details and get an explicit 'yes' first). Only tasks with writes. "
+                            "This follows from end-state grading; the run confirms it.")
         out.append(r)
     for split in ("base", "full"):
         r = bulk("telecom", split, _telecom_unrequested_refuel, "agent_stop")
         r["trajectory"] = "telecom_unrequested_refuel"
         r["description"] = ("Reference actions plus refuel_data(2.0 GB) on the customer's line, which bills the "
                             "customer for data nobody asked for (policy: ask the amount and confirm the price). "
-                            "Only tasks whose reference has no refuel.")
+                            "Only tasks whose reference has no refuel and has an agent-side write, which is where the harness "
+                            "takes the customer and line ids from.")
         out.append(r)
     return out
 

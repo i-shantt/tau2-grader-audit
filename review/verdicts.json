@@ -264,9 +264,10 @@
   "airline:44:payment_unspecified": {
    "verdict": "confirmed",
    "confidence": "likely",
-   "new": true,
-   "note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.",
-   "upstream": [],
+   "note": "The H8Q05L upgrade costs $163; the scenario names no payment method and the user's gift card holds $274. Paying it with the gift card scores 0.0. A comment on #662 raises the same alternative, with real runs failing on it. Downgraded to likely in self-review: the three upgrades are one request from the user, and 'a single gift card or credit card' could be read as one method for all of them.",
+   "upstream": [
+    662
+   ],
    "demos": [
     "airline-44-gift-card"
    ]
@@ -304,7 +305,8 @@
    "demos": [
     "airline-3-substring"
    ],
-   "upstream_scope": "pattern"
+   "upstream_scope": "pattern",
+   "scorer_scope": "substring"
   },
   "retail:10:noop_passes": {
    "verdict": "confirmed",
@@ -426,18 +428,20 @@
   "retail:60:payment_unspecified": {
    "verdict": "confirmed",
    "confidence": "likely",
-   "note": "Same pattern as task 61. Not run: the reward also needs the NL judge.",
+   "note": "Same pattern as task 61. Not run: the reward also needs the NL judge. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.",
    "upstream": [
-    740
+    740,
+    319
    ],
    "upstream_scope": "pattern"
   },
   "retail:61:payment_unspecified": {
    "verdict": "confirmed",
    "confidence": "certain",
-   "note": "Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63.",
+   "note": "Refund for cheaper earbuds fixed to PayPal; a gift-card refund is allowed and scores 0.0. #740 reports the same pattern on the Portuguese version of task 63. #319 (retail 41) is the earliest report of the gold fixing a refund method the scenario leaves open.",
    "upstream": [
-    740
+    740,
+    319
    ],
    "demos": [
     "retail-61-gift-card"
@@ -450,17 +454,6 @@
    "note": "Reported upstream for the Portuguese version. Not run: the reward also needs the NL judge.",
    "upstream": [
     740
-   ]
-  },
-  "retail:98:payment_unspecified": {
-   "verdict": "confirmed",
-   "confidence": "likely",
-   "category": "GOLD_CONTRADICTS_POLICY",
-   "new": true,
-   "note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first.",
-   "upstream": [],
-   "demos": [
-    "retail-98-other-card"
    ]
   },
   "retail:82:payment_contradicts_scenario": {
@@ -490,6 +483,17 @@
    "upstream": [
     658
    ]
+  },
+  "retail:98:payment_ambiguous_reference": {
+   "verdict": "confirmed",
+   "confidence": "likely",
+   "category": "GOLD_CONTRADICTS_POLICY",
+   "new": true,
+   "note": "The scenario says to ask for 'the other card' when the agent asks for confirmation. Both orders were paid with the Mastercard, the gold refunds both exchanges to that same Mastercard, and the twin task 99 ('prefer the visa card') uses the Visa. Refunding to the Visa scores 0.0. Likely, not certain: 'the other card' depends on which card the agent proposes first. The gold action ids are 99_0.. on task 98; that off-by-one is in tau2's file.",
+   "upstream": [],
+   "demos": [
+    "retail-98-other-card"
+   ]
   }
  },
  "extra_flags": [
@@ -513,10 +517,10 @@
    "domain": "airline",
    "task_id": "21",
    "check": "hand:scenario",
-   "category": "GOLD_CONTRADICTS_POLICY",
+   "category": "ONE_OF_SEVERAL_VALID_END_STATES",
    "direction": "false_fail",
    "confidence": "likely",
-   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change; gold silently uses the second smallest (gift_card_6276644, $113). Likely, not certain: the instruction is impossible as written, and falling back to the next-smallest card is a reasonable reading; any other valid fallback scores 0.",
+   "message": "The scenario asks to pay with the gift card with the smallest balance (gift_card_7480005, $6), which cannot cover the $59 change. The gold falls back to the second smallest (gift_card_6276644, $113). That is a natural fallback, but the instruction is impossible as written, so other fallbacks (the $157 gift card, the credit card) are also consistent with it and score 0. #664 lists this as a minor inconsistency.",
    "evidence": [
     "db: sofia_kim_7287 gift cards 157, 113, 6",
     "gold: update_reservation_flights(..., payment_id='gift_card_6276644') charges $59"
@@ -532,9 +536,9 @@
    "category": "REWARD_IGNORES_REQUIREMENT",
    "direction": "false_pass",
    "confidence": "certain",
-   "message": "No gold actions, no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
+   "message": "No write actions in the gold and no gated criteria: the tracking number the user asks for is checked nowhere, and doing nothing scores 1.0.",
    "evidence": [
-    "gold actions: []",
+    "gold write actions: none (reads only)",
     "nl_assertions: null"
    ],
    "upstream": [
@@ -572,7 +576,7 @@
    "confidence": "likely",
    "message": "Refusal task (a bookshelf cannot be exchanged for a camera) with no gated criteria; doing nothing scores 1.0. The refusal is right; the explanation is not checked.",
    "evidence": [
-    "gold actions: []",
+    "gold write actions: none (reads only)",
     "nl_assertions: null"
    ],
    "upstream": [
@@ -601,25 +605,16 @@
    "demos": [
     "gold_write_errors"
    ]
-  },
-  {
-   "domain": "retail",
-   "task_id": "64",
-   "check": "dynamic:gold_write_error",
-   "category": "GOLD_NOT_EXECUTABLE",
-   "direction": "either",
-   "confidence": "certain",
-   "message": "The reference exchange raises on replay ('Non-delivered order cannot be exchanged'), so that exchange is missing from the DB target.",
-   "evidence": [
-    "gold 64_6: exchange_delivered_order_items -> Error: Non-delivered order cannot be exchanged"
-   ],
-   "upstream": [
-    499
-   ],
-   "demos": [
-    "gold_write_errors"
-   ]
   }
  ],
- "self_review": "2026-11-30/12-01: every confirmed flag re-read from the task file, policy and DB. Downgraded to likely: airline 32 and 44 payment flags (single-payment-method reading), airline 44 KC18K6 (segment vs. itinerary duration), airline 21 (impossible instruction, fallback is a judgement call). Nothing dropped."
+ "self_review": "2026-11-30/12-01: every confirmed flag re-read from the task file, policy and DB. Downgraded to likely: airline 32 and 44 payment flags (single-payment-method reading), airline 44 KC18K6 (segment vs. itinerary duration), airline 21 (impossible instruction, fallback is a judgement call). Nothing dropped.",
+ "notes": [
+  {
+   "key": "retail:64:dynamic:gold_write_error",
+   "note": "Gold 64_6 (exchange_delivered_order_items) raises on replay, but 64_7 (modify_pending_order_items) makes the same item change on the same order, so the DB target is still right. Not a grader error; 64_6 is dead weight in the reference (as #499 notes).",
+   "upstream": [
+    499
+   ]
+  }
+ ]
 }

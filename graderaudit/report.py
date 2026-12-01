@@ -16,6 +16,14 @@ from .scan import TAU2_LAYOUT, _sort_id, scan_tau2
 
 DOMAINS = ["airline", "retail", "telecom", "banking_knowledge", "intake"]
 SYSTEMIC_CHECKS = {"db_not_graded"}
+# Upstream issues that already reported each systemic measurement.
+SYSTEMIC_CREDIT = {
+    "transfer_only": [384, 224],
+    "writes_without_confirmation": [298],
+    "telecom_unrequested_refuel": [459],
+    "db_not_graded": [459],
+    "gold_replay": [646],
+}
 COMMIT_LINE = "# commit:"
 
 
@@ -61,6 +69,7 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
                     "confidence": r["confidence"], "review_note": r["note"], "upstream": r.get("upstream", []),
                     "demos": r.get("demos", []), "new": bool(r.get("new")),
                     "upstream_scope": r.get("upstream_scope", "task" if r.get("upstream") else None),
+                    "scorer_scope": r.get("scorer_scope"),
                 })
     stale = sorted(set(v) - {f["key"] for s in scans.values() for f in s["findings"]})
     if stale:
@@ -78,7 +87,8 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
     per_domain = {}
     for d, s in scans.items():
         n = s["n_tasks"]
-        fl = [f for f in flags if f["domain"] == d]
+        # Flags that only bite under a non-default scorer are reported separately.
+        fl = [f for f in flags if f["domain"] == d and not f.get("scorer_scope")]
         certain = sorted({f["task_id"] for f in fl if f["confidence"] == "certain"}, key=_sort_id)
         likely_only = sorted({f["task_id"] for f in fl if f["confidence"] == "likely"} - set(certain), key=_sort_id)
         by_cat = defaultdict(set)
@@ -91,6 +101,7 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
             "share_certain": round(len(certain) / n, 4) if n else 0,
             "share_certain_or_likely": round((len(certain) + len(likely_only)) / n, 4) if n else 0,
             "tasks_by_category": {c: sorted(t, key=_sort_id) for c, t in sorted(by_cat.items())},
+            "substring_scorer_only": sorted({f["task_id"] for f in flags if f["domain"] == d and f.get("scorer_scope") == "substring"}, key=_sort_id),
             "noop_full_reward_static": sorted((t for t, x in s["facts"].items() if x["noop_full_reward_static"] is True), key=_sort_id),
             "empty_gated_component": sum(1 for x in s["facts"].values() if x["empty_gated_components"]),
             "ungated_written_criteria": sum(1 for x in s["facts"].values() if x["ungated_fields"]),
@@ -114,8 +125,10 @@ def build(tau2_root: str, review_dir: str, out_dir: str) -> dict:
             "confirmed": len(flags) - len(verdicts.get("extra_flags", [])),
             "dropped": len(dropped),
             "unreviewed_task_specific": len(unreviewed),
+            "non_scoring_notes": len(verdicts.get("notes", [])),
             "extra_flags_not_from_detector": len(verdicts.get("extra_flags", [])),
         },
+        "notes": verdicts.get("notes", []),
         "flags_new_vs_upstream": {
             "not_found_upstream": sorted(f["key"] for f in flags if not f.get("upstream")),
             "pattern_reported_upstream_on_other_tasks": sorted(f["key"] for f in flags if f.get("upstream_scope") == "pattern"),
@@ -172,14 +185,20 @@ def _markdown(summary, flags, dropped, unreviewed, demos, bulk, upstream, scans)
             w(f"  - {cat}: {', '.join(ids)}")
     w("")
 
+    sub = [(d, t) for d, p in summary["per_domain"].items() for t in p.get("substring_scorer_only", [])]
+    if sub:
+        w("Not counted above, because they only bite under tau2's substring scorer for communicate_info "
+          "(v2.0.0 defaults to the semantic judge): " + ", ".join(f"{d} {t}" for d, t in sub) + ".\n")
+
     w("## Systemic issues measured with tau2's evaluator\n")
     w("Each row is a constructed trajectory scored by `tau2.evaluator.evaluate_simulation` (EvaluationType.ALL). "
       "Tasks whose reward needs the NL-assertion judge are not scored; tasks whose communicate_info is non-empty "
       "are scored with tau2's substring scorer.\n")
-    w("| Trajectory | Domain | Split | Full reward / scored | Tasks |")
-    w("|---|---|---|---|---|")
+    w("| Trajectory | Domain | Split | Full reward / scored | Tasks | Already reported in |")
+    w("|---|---|---|---|---|---|")
     for (t, d, sp), b in sorted(bulk.items(), key=lambda kv: (kv[0][0], DOMAINS.index(kv[0][1]), str(kv[0][2]))):
-        w(f"| {t} | {d} | {sp or 'all'} | {_pct(b['n_full_reward'], b['n_scored'])} | {b['n_tasks']} |")
+        cred = ", ".join(_issue_link(n) for n in SYSTEMIC_CREDIT.get(t, []))
+        w(f"| {t} | {d} | {sp or 'all'} | {_pct(b['n_full_reward'], b['n_scored'])} | {b['n_tasks']} | {cred} |")
     w("")
     for (t, d, sp), b in sorted(bulk.items(), key=lambda kv: (DOMAINS.index(kv[0][1]), str(kv[0][2]))):
         if t != "transfer_only" or not b["n_full_reward"]:
@@ -201,7 +220,18 @@ def _markdown(summary, flags, dropped, unreviewed, demos, bulk, upstream, scans)
         d, chk = key.split(":")
         splits = ", ".join(f"{k} {n}/{summary['per_domain'][d]['split_sizes'][k]}" for k, n in sorted(s["n_in_split"].items()))
         w(f"- `{chk}` on {d}: {s['n_tasks']} of {summary['per_domain'][d]['n_tasks']} tasks have agent-side writes in the "
-          "reference but no DB comparison in the reward" + (f" (by split: {splits})." if splits else "."))
+          "reference but no DB comparison in the reward" + (f" (by split: {splits})" if splits else "")
+          + ". Env assertions check the intended outcome of most of these writes; what goes ungraded is any extra or "
+          "wrong agent-side write. Already reported in " + ", ".join(_issue_link(n) for n in SYSTEMIC_CREDIT[chk]) + ".")
+    w("")
+    b = bulk.get(("writes_without_confirmation", "airline", None))
+    if b:
+        facts = scans["airline"]["facts"]
+        cancel_only = [i for i in b["full_reward_ids"] if facts[i]["write_tools"] == ["cancel_reservation"]]
+        w(f"- writes_without_confirmation, airline: {len(b['full_reward_ids']) - len(cancel_only)} of the {len(b['full_reward_ids'])} "
+          "tasks involve a change the airline confirmation rule names (booking, flights, baggage, cabin, passengers); "
+          f"{len(cancel_only)} ({', '.join(cancel_only)}) only cancel, which the rule does not list. This result follows from "
+          "end-state grading (the gold_replay control has no confirmation turn either); the run confirms it.")
     w("")
     for d in ("airline", "retail"):
         p = summary["per_domain"][d]
@@ -268,8 +298,17 @@ def _markdown(summary, flags, dropped, unreviewed, demos, bulk, upstream, scans)
       f"{r['dropped']} dropped. {r['extra_flags_not_from_detector']} flags came from reading tasks or from the dynamic run, "
       f"not from the static detector. Unreviewed task-specific detector findings: {r['unreviewed_task_specific']}.\n")
 
+    notes = summary.get("notes") or []
+    if notes:
+        w("## Non-scoring notes\n")
+        w("Things the dynamic run or the detector surfaced that turned out not to be grader errors.\n")
+        for n in notes:
+            w(f"- `{n['key']}`: {n['note']}" + (" (" + ", ".join(_issue_link(i) for i in n.get("upstream", [])) + ")" if n.get("upstream") else ""))
+        w("")
+
     w("## Upstream issues credited\n")
-    cited = sorted({n for f in flags for n in f.get("upstream", [])})
+    cited = sorted({n for f in flags for n in f.get("upstream", [])} | {n for v in SYSTEMIC_CREDIT.values() for n in v}
+                   | {n for x in notes for n in x.get("upstream", [])})
     w("| Issue | State | Status at v2.0.0 | Title |")
     w("|---|---|---|---|")
     for n in cited:
