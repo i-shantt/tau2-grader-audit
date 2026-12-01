@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 .venv*/
 *.part
+third_party/tau2-bench-data/
