@@ -1,0 +1,5 @@
+third_party/tau2-bench/
+__pycache__/
+*.pyc
+.venv*/
+*.part
